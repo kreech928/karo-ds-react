@@ -1,0 +1,58 @@
+/* Shared controls for the public website and every portal view. */
+.preferences-controls { display:flex; align-items:center; gap:6px; flex:none; }
+.preferences-controls .preference-control {
+  position:relative;
+  display:grid;
+  place-items:center;
+  min-width:44px;
+  min-height:44px;
+  padding:0 10px;
+  border:1px solid var(--line);
+  border-radius:8px;
+  background:var(--paper);
+  color:var(--ink);
+}
+.preference-display { display:flex; align-items:center; gap:6px; white-space:nowrap; }
+.preference-value { font-size:12px; font-weight:700; }
+.preference-chevron { color:var(--muted); }
+.preferences-controls .preference-control:hover { background:var(--brand-soft); border-color:var(--brand); }
+.preferences-controls .preference-control:has(select:focus-visible) { outline:2px solid var(--brand); outline-offset:2px; }
+.preferences-controls select {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  opacity:0;
+  font:inherit;
+  font-size:16px;
+  cursor:pointer;
+}
+.site-header .nav-shell{gap:20px;flex-wrap:wrap;height:auto;min-height:100px;padding-top:10px;padding-bottom:10px}.site-header .nav-links{gap:22px}
+
+html[data-theme=dark]{--ink:#eef1f7;--paper:#151c27;--cream:#101620;--muted:#a8b3c3;--line:#354052;--brand:#ef398f;--brand-hover:#d8297d;--brand-soft:#402338;--brand-ink:#f4eff4;color-scheme:dark}
+html[data-theme=light]{color-scheme:light}
+html[data-theme=dark] body{background:#101620;color:var(--ink)}
+html[data-theme=dark] .site-header{background:#151c27f5;border-color:var(--line)}
+html[data-theme=dark] :is(.nav-links,.floating-card){background:var(--paper);color:var(--ink);border-color:var(--line)}
+html[data-theme=dark] :is(.hero-copy>p,.hero-note,.about-story p,.principles p,.path-top>p){color:var(--muted)}
+html[data-theme=dark] :is(.hero h1 span,.section-heading em,.contact h2 em,.eyebrow,.text-link,.hero-note svg,.floating-card svg){color:#ff81bc}
+html[data-theme=dark] .hero-visual{background:linear-gradient(135deg,#362338,#222a3b)}
+html[data-theme=dark] :is(.button-dark,.button-primary){background:#cf216e;color:#fff}
+html[data-theme=dark] .button-outline{color:var(--ink);border-color:var(--line)}
+html[data-theme=dark] .icon-box{background:var(--brand-soft);color:#ff81bc}
+html[data-theme=dark] :is(input,select,textarea)::placeholder{color:#91a0b4;opacity:1}
+html[data-theme=dark] .value-strip{background:#1b2230;color:#eef1f7}
+html[data-theme=dark] footer>small{color:#aeb8c8}
+@media(max-width:900px){
+  .site-header .nav-shell{min-height:82px}
+  .site-header .nav-links{top:100%;z-index:2}
+  .site-header .menu-button{color:inherit;min-width:44px;min-height:44px}
+}
+@media(max-width:620px){
+  .site-header .nav-shell{gap:8px}
+  .site-header .logo>.karo-brand-logo{width:112px}
+  .preferences-controls .preference-control{padding:0 6px}
+  .preference-display{gap:3px}
+  .preferences-controls [data-preference="theme"] .preference-value,
+  .preferences-controls [data-preference="language"] .preference-icon{display:none}
+}

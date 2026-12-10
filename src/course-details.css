@@ -1,0 +1,131 @@
+.course-requirements .section-heading > p,
+.preparation-list p,
+.preparation-note p,
+.course-price dt span { color: var(--muted); line-height: 1.65; }
+
+.preparation-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin: 28px 0 20px;
+  padding: 0;
+  list-style: none;
+}
+
+.preparation-list li {
+  padding: clamp(18px, 3vw, 32px);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--cream);
+}
+
+.preparation-list .icon-box { margin-bottom: 20px; }
+.preparation-list h3 { margin-bottom: 8px; }
+.preparation-list p, .preparation-note p { margin: 0; }
+.preparation-note { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px 24px; }
+.preparation-note > p { flex-basis: 100%; }
+
+.pkk-guide {
+  width: min(760px, calc(100% - 24px));
+  max-width: none;
+  max-height: min(88dvh, 880px);
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 24px 80px #0004;
+  overscroll-behavior: contain;
+  scroll-padding-top: 80px;
+}
+.pkk-guide::backdrop { background: #171418a6; }
+.pkk-guide-heading {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px clamp(16px, 4vw, 32px);
+  border-bottom: 1px solid var(--line);
+  background: var(--paper);
+}
+.pkk-guide-heading h2 { margin: 0; font: 800 clamp(21px, 4vw, 32px)/1.15 'Manrope', sans-serif; }
+.pkk-close {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  color: var(--ink);
+  background: var(--cream);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.pkk-close:hover { background: var(--brand-soft); }
+.pkk-guide-body { display: grid; gap: 24px; padding: 20px clamp(16px, 4vw, 32px) 28px; }
+.pkk-guide-body p, .pkk-documents { margin: 0; color: var(--muted); line-height: 1.55; }
+.pkk-guide-body h3 { margin-bottom: 10px; }
+.pkk-guide-body h4, .pkk-guide-body h5 { margin: 0; font-size: 15px; }
+.pkk-documents { display: grid; gap: 6px; padding-left: 22px; }
+.pkk-guide-body section > .text-link { margin-top: 10px; }
+.pkk-guide-body .text-link svg { flex: none; }
+.pkk-office, .pkk-summary { padding: 16px; border: 1px solid var(--line); border-radius: 10px; background: var(--cream); }
+.pkk-office { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; min-width: 0; }
+.pkk-city { border-color: var(--brand); }
+.pkk-guide-body .pkk-county-title { margin: 16px 0 8px; }
+.pkk-county-offices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 12px; }
+.pkk-email { font-size: 14px; text-decoration: underline; overflow-wrap: anywhere; }
+.pkk-office .text-link { margin-top: auto; }
+.pkk-guide :is(button, a):focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; }
+.course-hours {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 20px;
+  padding: clamp(20px, 4vw, 48px);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--cream);
+}
+.course-hours h2 { margin-bottom: 12px; }
+.course-hours p { max-width: 62ch; color: var(--muted); line-height: 1.65; }
+
+.course-prices { margin: 0; border-top: 1px solid var(--line); }
+.course-price {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px 24px;
+  padding: 22px 0;
+  border-bottom: 1px solid var(--line);
+}
+.course-price dt { font: 800 20px/1.35 'Manrope', sans-serif; }
+.course-price dt span { display: block; margin-top: 4px; font: 400 15px/1.65 'DM Sans', sans-serif; }
+.course-price dd { margin: 0; }
+.course-price dd strong { font: 800 clamp(24px, 4vw, 36px)/1.2 'Manrope', sans-serif; font-variant-numeric: tabular-nums; }
+.course-installments {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 16px;
+  margin: 20px 0 0;
+  padding: 16px 20px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--brand-soft);
+  line-height: 1.5;
+}
+.course-installments strong { font-weight: 800; white-space: nowrap; }
+.footer-links { flex-wrap: wrap; }
+
+@media (max-width: 760px) {
+  .preparation-list { grid-template-columns: 1fr; gap: 10px; }
+}
+
+@media (max-width: 480px) {
+  .pkk-county-offices { grid-template-columns: 1fr; }
+  .course-hours { grid-template-columns: 1fr; gap: 12px; }
+  .course-price { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+}
