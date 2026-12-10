@@ -7,18 +7,21 @@
     "dev": "vite",
     "build": "vite build --ssr src/entry-server.jsx --outDir node_modules/.cache/karo-ssr && vite build && node scripts/prerender.mjs",
     "preview": "vite preview",
+    "start": "node --env-file-if-exists=.env server/start.mjs",
     "test": "vitest run"
   },
   "dependencies": {
     "@vitejs/plugin-react": "latest",
-    "vite": "latest",
-    "typescript": "latest",
+    "express": "^5.3.0",
+    "lucide-react": "latest",
+    "nodemailer": "^10.6.6",
     "react": "latest",
     "react-dom": "latest",
-    "lucide-react": "latest"
+    "typescript": "latest",
+    "vite": "latest"
   },
   "devDependencies": {
-    "vitest": "latest",
-    "jsdom": "latest"
+    "jsdom": "latest",
+    "vitest": "latest"
   }
 }

@@ -5,6 +5,37 @@
 .logo>.karo-brand-logo{width:200px;height:auto}
 .nav-shell{height:100px;gap:32px}
 .site-header{background:rgba(255,255,255,.96)}
+.site-header .nav-links { align-items:center; }
+.site-header .nav-instagram {
+  display:grid;
+  place-items:center;
+  width:44px;
+  height:44px;
+  flex:none;
+  border:1px solid var(--line);
+  border-radius:8px;
+  color:var(--ink);
+}
+.site-header .nav-instagram:hover { background:var(--brand-soft); }
+.site-header .nav-instagram:focus-visible { outline:2px solid var(--brand); outline-offset:3px; }
+@media (max-width:900px) {
+  .site-header .nav-links { align-items:start; }
+}
+.opening-announcement{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:9px;
+  margin:0;
+  padding:10px 16px;
+  background:var(--brand-soft);
+  color:var(--brand-ink);
+  text-align:center;
+  font-size:14px;
+  font-weight:700;
+  line-height:1.45;
+}
+.opening-announcement svg{flex:none;color:var(--brand)}
 .hero[id],.section[id]{scroll-margin-top:110px}
 .button-primary{color:#fff;box-shadow:0 8px 24px #d0006326}
 .button-primary:hover{background:var(--brand-hover)}

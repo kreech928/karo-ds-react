@@ -1,11 +1,11 @@
 import { t, usePreferences } from './preferences'
 import { useId } from 'react'
-export default function BrandLogo({ className = '' }) {
+export default function BrandLogo({ className = '', lightWordmark = false }) {
   const { theme } = usePreferences()
   const id = useId().replace(/[^a-zA-Z0-9_-]/g, '')
   const filter = `logo-text-light-${id}`, clip = `logo-text-area-${id}`
 
-  if (theme === 'dark') return <svg className={'karo-brand-logo ' + className} viewBox="0 0 1881 836" width="1881" height="836" role="img" aria-label={t('KARO — szkoła jazdy')}>
+  if (lightWordmark || theme === 'dark') return <svg className={'karo-brand-logo ' + className} viewBox="0 0 1881 836" width="1881" height="836" role="img" aria-label={t('KARO — szkoła jazdy')}>
     <defs>
       {/* Limit recoloring to the two wordmarks; keep the cards and checkers intact. */}
       <clipPath id={clip}>

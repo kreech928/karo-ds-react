@@ -80,17 +80,59 @@
 .pkk-email { font-size: 14px; text-decoration: underline; overflow-wrap: anywhere; }
 .pkk-office .text-link { margin-top: auto; }
 .pkk-guide :is(button, a):focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; }
-.course-hours {
+.course-benefits {
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  gap: 20px;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 4fr);
+  gap: 0 clamp(20px, 5vw, 68px);
+  margin: 0;
   padding: clamp(20px, 4vw, 48px);
-  border: 1px solid var(--line);
-  border-radius: 12px;
+  border-block: 1px solid var(--line);
   background: var(--cream);
+  list-style: none;
 }
-.course-hours h2 { margin-bottom: 12px; }
-.course-hours p { max-width: 62ch; color: var(--muted); line-height: 1.65; }
+.course-benefits li { align-content: center; padding: 14px 0; }
+.course-benefits h3 { margin: 0; font: 800 21px/1.2 'Manrope', sans-serif; }
+.course-benefits p { margin: 8px 0 0; color: var(--muted); line-height: 1.6; }
+.course-benefits .course-benefit-highlight { grid-row: span 3; border-inline-end: 1px solid var(--line); padding-inline-end: 20px; }
+.course-benefits .course-benefit-highlight h3 { font-size: clamp(48px, 7vw, 94px); letter-spacing: -.055em; color: var(--brand); }
+.course-benefit-lead { font-size: clamp(22px, 3vw, 38px); letter-spacing: -.025em; }
+.course-benefits li:nth-child(n+3) { border-top: 1px solid var(--line); }
+.course-express {
+  display: inline-flex;
+  align-items: center;
+  gap: .05em;
+  color: var(--brand);
+  font-style: italic;
+  font-weight: 900;
+  letter-spacing: -.04em;
+  white-space: nowrap;
+}
+.course-express::before {
+  content: '';
+  width: .85em;
+  height: .66em;
+  background:
+    linear-gradient(currentColor, currentColor) right top / 58% 2px,
+    linear-gradient(currentColor, currentColor) right center / 100% 2px,
+    linear-gradient(currentColor, currentColor) right bottom / 76% 2px;
+  background-repeat: no-repeat;
+  transform: skewX(-20deg);
+}
+
+:is(#godziny, #przed-kursem, .photo-gallery):has(+ .checker-divider) { padding-bottom: clamp(32px, 5vw, 64px); }
+.checker-divider + .section { padding-top: clamp(32px, 5vw, 64px); }
+.checker-divider {
+  --checker-size: 10px;
+  --checker-ink: var(--brand);
+  width: 100%;
+  height: calc(var(--checker-size) * 3);
+  transform: skewY(-2deg);
+  background-image: conic-gradient(var(--checker-ink) 0% 25%, transparent 25% 50%, var(--checker-ink) 50% 75%, transparent 75% 100%);
+  background-size: calc(var(--checker-size) * 2) calc(var(--checker-size) * 2);
+}
+.photo-gallery + .checker-divider { transform: scaleX(-1) skewY(-2deg); }
+.checker-divider-neutral { --checker-ink: #000; transform: none; }
+html[data-theme=dark] .checker-divider-neutral { --checker-ink: #fff; }
 
 .course-prices { margin: 0; border-top: 1px solid var(--line); }
 .course-price {
@@ -122,10 +164,11 @@
 
 @media (max-width: 760px) {
   .preparation-list { grid-template-columns: 1fr; gap: 10px; }
+  .course-benefits { grid-template-columns: 1fr; }
+  .course-benefits .course-benefit-highlight { grid-row: auto; border-inline-end: 0; border-bottom: 1px solid var(--line); }
 }
 
 @media (max-width: 480px) {
   .pkk-county-offices { grid-template-columns: 1fr; }
-  .course-hours { grid-template-columns: 1fr; gap: 12px; }
   .course-price { grid-template-columns: minmax(0, 1fr); gap: 8px; }
 }

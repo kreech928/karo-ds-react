@@ -3,7 +3,7 @@ import { ArrowLeft, ArrowRight } from 'lucide-react'
 import { t } from './preferences'
 import './carousel.css'
 
-export default function Carousel({ items, labels, current = 'true', renderSlide }) {
+export default function Carousel({ items, labels, renderSlide }) {
   const viewport = useRef(null)
   const [active, setActive] = useState(0)
   const last = items.length - 1
@@ -40,7 +40,7 @@ export default function Carousel({ items, labels, current = 'true', renderSlide 
             {items.map(({ title }, index) => (
               <button type="button" className="carousel-dot" key={title}
                 aria-label={t(labels.item, { step: index + 1, title: t(title) })}
-                aria-current={index === active ? current : undefined}
+                aria-current={index === active ? 'true' : undefined}
                 onClick={() => goTo(index)} />
             ))}
           </div>

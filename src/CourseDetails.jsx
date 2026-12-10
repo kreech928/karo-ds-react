@@ -22,9 +22,9 @@ const preparations = [
 ]
 
 const prices = [
-  { title: 'Pełny kurs na prawo jazdy kategorii B', amount: 4200 },
-  { title: 'Kurs na prawo jazdy kategorii B – EKSPRES', amount: 4600 },
-  { title: 'Jazdy doszkalające', text: 'Dodatkowa godzina jazdy z instruktorem.', amount: 140, hourly: true },
+  { title: 'Pełny kurs na prawo jazdy kategorii B', amount: 4000 },
+  { title: 'Kurs na prawo jazdy kategorii B', express: true, amount: 4500 },
+  { title: 'Jazdy doszkalające', text: 'Dodatkowa godzina jazdy z instruktorem.', amount: 130, hourly: true },
 ]
 
 export function CourseRequirements() {
@@ -63,11 +63,14 @@ export function CoursePricing() {
     <section className="section course-pricing" id="cennik" aria-labelledby="pricing-title">
       <div className="section-heading"><h2 id="pricing-title">{t('Cennik')}</h2></div>
       <dl className="course-prices">
-        {prices.map(({ title, text, amount, hourly }) => {
+        {prices.map(({ title, text, express, amount, hourly }) => {
           const price = currency.format(amount)
           return (
             <div className="course-price" key={title}>
-              <dt>{t(title)}{text && <span>{t(text)}</span>}</dt>
+              <dt>
+                {t(title)}{express && <> <em className="course-express">EKSPRES</em></>}
+                {text && <span>{t(text)}</span>}
+              </dt>
               <dd><strong>{hourly ? t('{price} / godz.', { price }) : price}</strong></dd>
             </div>
           )

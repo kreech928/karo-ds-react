@@ -42,14 +42,13 @@ export default function PhotoGallery() {
   return (
     <section className="section photo-gallery" aria-labelledby="gallery-title">
       <div className="section-heading"><h2 id="gallery-title">{t('Galeria zdjęć')}</h2></div>
-      <Carousel items={photos} labels={labels} renderSlide={({ file, kind, width, height, title, alt }) => (
-        <figure className="gallery-slide" key={file}>
-          <div className="gallery-media" data-kind={kind}>
+      <div className="gallery-carousel">
+        <Carousel items={photos} labels={labels} renderSlide={({ file, kind, width, height, alt }) => (
+          <div className="gallery-slide" data-kind={kind} key={file}>
             <img src={'/gallery/' + file} alt={t(alt)} width={width} height={height} loading="lazy" decoding="async" />
           </div>
-          <figcaption>{t(title)}</figcaption>
-        </figure>
-      )} />
+        )} />
+      </div>
     </section>
   )
 }
