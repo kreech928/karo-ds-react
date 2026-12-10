@@ -2,11 +2,11 @@ import { readFile, writeFile } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
 import { loadEnv } from 'vite'
 import { renderSite } from '../node_modules/.cache/karo-ssr/entry-server.js'
-import { siteDescription, siteTitle } from '../src/site-copy.js'
+import { defaultSchoolEmail, defaultSchoolPhone, instagramUrl, schoolName, siteDescription, siteTitle } from '../src/site-copy.js'
 
 const project = new URL('../', import.meta.url)
 const dist = new URL('dist/', project)
-const { SITE_URL } = loadEnv('production', fileURLToPath(project), 'SITE_')
+const { SITE_URL, VITE_SCHOOL_EMAIL, VITE_SCHOOL_PHONE } = loadEnv('production', fileURLToPath(project), ['SITE_', 'VITE_SCHOOL_'])
 const site = SITE_URL ? new URL(SITE_URL) : null
 if (site && (site.protocol !== 'https:' || site.href !== site.origin + '/')) {
   throw new Error('SITE_URL must be the public HTTPS origin, without credentials, a path, query or fragment.')
@@ -17,16 +17,19 @@ const logo = site ? new URL('/branding/karo-logo.png', site).href : undefined
 const school = {
   '@type': 'EducationalOrganization',
   '@id': site ? new URL('#szkola', site).href : undefined,
-  name: 'Karo',
+  name: schoolName,
   description: siteDescription,
   url,
   logo,
   areaServed: { '@type': 'City', name: 'Zielona Góra' },
+  telephone: (VITE_SCHOOL_PHONE?.trim() || defaultSchoolPhone).replace(/[^0-9+]/g, ''),
+  email: VITE_SCHOOL_EMAIL?.trim() || defaultSchoolEmail,
+  sameAs: [instagramUrl],
 }
 const website = {
   '@type': 'WebSite',
   '@id': site ? new URL('#witryna', site).href : undefined,
-  name: 'Karo',
+  name: schoolName,
   url,
   inLanguage: 'pl-PL',
   publisher: { '@id': school['@id'] },
@@ -48,7 +51,7 @@ const metadata = [
   `<meta name="description" content="${escapeMarkup(siteDescription)}" />`,
   '<meta property="og:type" content="website" />',
   '<meta property="og:locale" content="pl_PL" />',
-  '<meta property="og:site_name" content="Karo" />',
+  `<meta property="og:site_name" content="${escapeMarkup(schoolName)}" />`,
   `<meta property="og:title" content="${escapeMarkup(siteTitle)}" />`,
   `<meta property="og:description" content="${escapeMarkup(siteDescription)}" />`,
   ...(url ? [

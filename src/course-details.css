@@ -119,7 +119,7 @@
   transform: skewX(-20deg);
 }
 
-:is(#godziny, #przed-kursem, .photo-gallery):has(+ .checker-divider) { padding-bottom: clamp(32px, 5vw, 64px); }
+:is(#godziny, #kurs, .photo-gallery):has(+ .checker-divider) { padding-bottom: clamp(32px, 5vw, 64px); }
 .checker-divider + .section { padding-top: clamp(32px, 5vw, 64px); }
 .checker-divider {
   --checker-size: 10px;

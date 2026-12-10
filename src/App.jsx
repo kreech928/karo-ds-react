@@ -1,5 +1,6 @@
 import { t, usePreferences } from './preferences'
 import { contactFormEnabled } from './contact-settings'
+import { defaultSchoolEmail, defaultSchoolPhone, instagramUrl, schoolName } from './site-copy'
 import { useState } from 'react'
 import BrandLogo from './BrandLogo'
 import PreferencesControls from './PreferencesControls'
@@ -11,8 +12,6 @@ import {
   Menu, MessageCircle, Phone, Play, ShieldCheck,
   MapPin, Mail, Gauge, CircleCheck, CircleAlert,
 } from 'lucide-react'
-
-const instagramUrl = 'https://www.instagram.com/karo_naukajazdy'
 
 function Logo({ lightWordmark = false }) {
   usePreferences()
@@ -146,9 +145,9 @@ function CourseBenefits() {
 
 function Contact() {
   usePreferences()
-  const phone = import.meta.env.VITE_SCHOOL_PHONE?.trim() || '+48 535 111 885'
+  const phone = import.meta.env.VITE_SCHOOL_PHONE?.trim() || defaultSchoolPhone
   const phoneNumber = phone.replace(/[^0-9+]/g, '')
-  const email = import.meta.env.VITE_SCHOOL_EMAIL?.trim() || 'kontakt@karonaukajazdy.pl'
+  const email = import.meta.env.VITE_SCHOOL_EMAIL?.trim() || defaultSchoolEmail
   const emailLink = 'mailto:' + encodeURIComponent(email).replace('%40', '@')
   const address = import.meta.env.VITE_SCHOOL_ADDRESS?.trim()
   const [delivery, setDelivery] = useState('')
@@ -227,7 +226,7 @@ function Contact() {
 function Footer() {
   usePreferences()
 
-  return <footer><div><Logo lightWordmark /><p><strong>KARO Nauka Jazdy</strong><br />{t("NIP:")} 9731126275</p></div><div className="footer-links"><a href="#o-nas">{t("O nas")}</a><a href="#kurs">{t("Kurs")}</a><a href="#przed-kursem">{t("Przed kursem")}</a><a href="#godziny">{t("Co zyskujesz")}</a><a href="#cennik">{t("Cennik")}</a><a href="#kontakt">{t("Kontakt")}</a></div><small>© Karo</small></footer>
+  return <footer><div><Logo lightWordmark /><p><strong>{schoolName}</strong><br />{t("NIP:")} 9731126275</p></div><div className="footer-links"><a href="#o-nas">{t("O nas")}</a><a href="#kurs">{t("Kurs")}</a><a href="#przed-kursem">{t("Przed kursem")}</a><a href="#godziny">{t("Co zyskujesz")}</a><a href="#cennik">{t("Cennik")}</a><a href="#kontakt">{t("Kontakt")}</a></div><small>© Karo</small></footer>
 }
 
 export default function App() {
@@ -242,8 +241,9 @@ export default function App() {
       <Hero /><ValueStrip /><About /><PhotoGallery />
       <div className="checker-divider" aria-hidden="true" />
       <CourseRequirements />
+      <LearningPath />
       <div className="checker-divider checker-divider-neutral" aria-hidden="true" />
-      <LearningPath /><CourseBenefits />
+      <CourseBenefits />
       <div className="checker-divider" aria-hidden="true" />
       <CoursePricing /><Contact />
     </main>

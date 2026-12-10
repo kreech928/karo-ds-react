@@ -1,2 +1,6 @@
-export const siteTitle = 'Karo – szkoła jazdy w Zielonej Górze'
-export const siteDescription = 'Kurs prawa jazdy kat. B i jazdy doszkalające w szkole Karo w Zielonej Górze. Sprawdź formalności, godziny jazd i cennik.'
+export const schoolName = 'KARO Nauka Jazdy'
+export const defaultSchoolPhone = '+48 535 111 885'
+export const defaultSchoolEmail = 'kontakt@karonaukajazdy.pl'
+export const instagramUrl = 'https://www.instagram.com/karo_naukajazdy'
+export const siteTitle = 'Szkoła jazdy w Zielonej Górze | KARO Nauka Jazdy'
+export const siteDescription = 'KARO Nauka Jazdy w Zielonej Górze oferuje kurs prawa jazdy kategorii B, kurs EKSPRES w 14 dni i jazdy doszkalające. Zobacz cennik i zasady zapisów.'
