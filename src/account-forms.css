@@ -1,0 +1,20 @@
+.p-login.p-login-register{width:min(640px,100%)}
+.p-account-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.p-account-password-fields{display:grid;gap:14px}
+.p-login .p-account-preview{padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--cream)}
+.p-login .p-training-choice{min-width:0;margin:0;padding:0;border:0}
+.p-training-choice legend{margin-bottom:8px;color:var(--ink);font-size:12px;font-weight:600}
+.p-training-choice label{position:relative;cursor:pointer}
+.p-training-choice input[type=radio]{position:absolute;width:1px;height:1px;min-height:0;margin:0;padding:0;opacity:0}
+.p-training-choice span{display:flex;align-items:center;gap:10px;min-height:48px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;font-size:13px}
+.p-training-choice span svg{flex:none}
+.p-training-choice input:checked+span{border-color:var(--brand);background:var(--brand-soft);color:var(--ink)}
+.p-training-choice input:focus-visible+span{outline:2px solid var(--brand);outline-offset:3px}
+.p-login-links{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 16px;margin-top:16px}
+.p-login :is(.p-login-links,.p-form) .p-link{justify-self:start;min-height:44px;font-size:13px}
+html[data-theme=dark] .p-login .p-link{color:#ff81bc}
+
+@media(max-width:520px){
+  .p-account-fields{grid-template-columns:minmax(0,1fr)}
+  .p-login .p-form input:not([type=radio]){font-size:16px}
+}

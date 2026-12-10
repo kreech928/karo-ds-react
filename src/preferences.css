@@ -1,0 +1,120 @@
+/* Shared controls for the public website and every portal view. */
+.preferences-controls { display:flex; align-items:center; gap:6px; flex:none; }
+.preferences-controls .preference-control {
+  position:relative;
+  display:grid;
+  place-items:center;
+  min-width:44px;
+  min-height:44px;
+  padding:0 10px;
+  border:1px solid var(--line);
+  border-radius:8px;
+  background:var(--paper);
+  color:var(--ink);
+}
+.preference-display { display:flex; align-items:center; gap:6px; white-space:nowrap; }
+.preference-value { font-size:12px; font-weight:700; }
+.preference-chevron { color:var(--muted); }
+.preferences-controls .preference-control:hover { background:var(--brand-soft); border-color:var(--brand); }
+.preferences-controls .preference-control:has(select:focus-visible) { outline:2px solid var(--brand); outline-offset:2px; }
+.preferences-controls select {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  opacity:0;
+  font:inherit;
+  font-size:16px;
+  cursor:pointer;
+}
+.preferences-list select:focus-visible { outline:2px solid var(--brand); outline-offset:-2px; }
+.site-header .nav-shell{gap:20px;flex-wrap:wrap;height:auto;min-height:100px;padding-top:10px;padding-bottom:10px}.site-header .nav-links{gap:22px}
+.p-topbar{gap:20px;flex-wrap:nowrap;height:auto;padding-top:12px;padding-bottom:12px}
+.p-app .p-topbar{flex:0 0 auto;min-height:112px}
+.p-topbar .p-topbar-context{flex:1;min-width:0;gap:8px;white-space:nowrap}
+.p-topbar-context strong{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.p-topbar-school,.p-topbar-chevron{flex:none}
+.p-topbar>.p-topbar-actions{flex:none;flex-wrap:nowrap;justify-content:flex-end;margin-left:auto;gap:16px}
+.p-topbar-utilities{display:flex;align-items:center;gap:8px}
+.p-topbar-utilities .p-icon{display:grid;place-items:center;width:36px;height:36px;padding:0;flex:none;border-radius:8px}
+
+html[data-theme=dark]{--ink:#eef1f7;--paper:#151c27;--cream:#101620;--muted:#a8b3c3;--line:#354052;--brand:#ef398f;--brand-hover:#d8297d;--brand-soft:#402338;--brand-ink:#f4eff4;color-scheme:dark}
+html[data-theme=light]{color-scheme:light}
+html[data-theme=dark] body{background:#101620;color:var(--ink)}
+html[data-theme=dark] .site-header{background:#151c27f5;border-color:var(--line)}
+html[data-theme=dark] :is(.nav-links,.contact-form,.floating-card,.mini-main,.mini-booking,.mini-stats>div){background:var(--paper);color:var(--ink);border-color:var(--line)}
+html[data-theme=dark] :is(.hero-copy>p,.hero-note,.about-story p,.principles p,.path-top>p,.contact-copy>p,.contact-options small,.contact-form label,.mini-booking p,.mini-stats small,.mini-topbar,.public-contact-note,.public-school-details){color:var(--muted)}
+html[data-theme=dark] :is(.hero h1 span,.section-heading em,.contact h2 em,.eyebrow,.text-link,.hero-note svg,.floating-card svg){color:#ff81bc}
+html[data-theme=dark] .hero-visual{background:linear-gradient(135deg,#362338,#222a3b)}
+html[data-theme=dark] :is(.button-dark,.button-primary){background:#cf216e;color:#fff}
+html[data-theme=dark] .button-outline{color:var(--ink);border-color:var(--line)}
+html[data-theme=dark] .icon-box{background:var(--brand-soft);color:#ff81bc}
+html[data-theme=dark] :is(.contact-form input,.contact-form textarea,.contact-form select){background:#101620;color:var(--ink);border-color:var(--line)}
+html[data-theme=dark] :is(.logo,.p-brand){background:transparent}
+html[data-theme=dark] :is(.p-app,.p-app-admin){background:#101620;color:var(--ink)}
+html[data-theme=dark] :is(.p-app .p-sidebar,.p-app-admin .p-sidebar){background:#151c27;color:var(--ink);border-color:var(--line)}
+html[data-theme=dark] :is(.p-card,.p-stat,.p-login,.p-resource-dialog,.p-exam-filter-panel,.p-vehicle-people-popup,.p-student-action-menu,.p-road-card){background:var(--paper);color:var(--ink);border-color:var(--line);box-shadow:0 12px 32px #0003}
+html[data-theme=dark] body:has(.p-app-admin) .p-resource-dialog{background:var(--paper);color:var(--ink);border-color:var(--line)}
+html[data-theme=dark] :is(.p-app .p-topbar,.p-app .p-account,.p-app .p-instructor-section,.p-resource-dialog .p-instructor-section,.p-booking,.p-booking-line,.p-school-contact-data>div,.p-instructor-info>div,.p-hours-summary,.p-archive-details){border-color:var(--line)}
+html[data-theme=dark] :is(.p-app strong,.p-app h1,.p-app h2,.p-app h3,.p-resource-dialog h2,.p-resource-dialog h3,.p-login h2,.p-app .p-empty h3,.p-app .p-students-table tbody th){color:var(--ink)}
+html[data-theme=dark] :is(.p-app p,.p-app small,.p-app dt,.p-resource-dialog dt,.p-resource-dialog .p-form-help,.p-login>p,.p-form-help,.p-app .p-topbar>span,.p-app .p-live,.p-app .p-heading p,.p-app .p-stat>small,.p-app .p-stat>p,.p-app .p-empty p,.p-app .p-section-title>span,.p-app .p-table-muted,.p-app .p-bottom-note,.p-app .p-exam-filter-panel>p){color:var(--muted)}
+html[data-theme=dark] :is(.p-app .p-kicker,.p-login .p-kicker,.p-app .p-link){color:#ff81bc}
+html[data-theme=dark] .p-student-profile .p-kicker{color:#ffb1d5}
+html[data-theme=dark] .p-student-profile .p-instructor-info dd{color:var(--ink)}
+html[data-theme=dark] .p-student-profile .p-instructor-info dt{color:var(--muted)}
+html[data-theme=dark] :is(.p-app .p-sidebar nav button,.p-app .p-sidebar-bottom>button,.p-app .p-nav-caption){color:#b8c3d3}
+html[data-theme=dark] .p-app .p-sidebar nav button.active{background:#402338;color:#fff;box-shadow:inset 3px 0 #ef398f}
+html[data-theme=dark] .p-app .p-sidebar nav button:hover:not(.active){background:#232e3f;color:#fff}
+html[data-theme=dark] :is(.p-app .p-form label,.p-resource-dialog .p-form label,.p-app .p-reservation-fields label,.p-app .p-student-filters label,.p-app .p-instructor-section legend,.p-resource-dialog .p-instructor-section legend,.p-app .p-exam-filter-field>span,.p-app .p-exam-filter-panel legend){color:#c4cedb}
+html[data-theme=dark] :is(.p-form input,.p-form select,.p-form textarea,.p-reservation-fields input,.p-reservation-fields select,.p-student-search input,.p-student-filters select,.p-exam-filter-dropdown summary,.p-exam-filter-options,.p-role-options>label){background:#101620;color:var(--ink);border-color:var(--line)}
+html[data-theme=dark] body:has(.p-app-admin) .p-resource-dialog .p-form :is(input,select,textarea){background:#101620;color:var(--ink);border-color:var(--line)}
+html[data-theme=dark] :is(input,select,textarea)::placeholder{color:#91a0b4;opacity:1}
+html[data-theme=dark] :is(.p-app .p-secondary,.p-resource-dialog .p-secondary,.p-app .p-icon,.p-resource-dialog .p-icon,.p-login .p-icon,.p-admin-tasks button,.p-slot-grid button){background:#202a39;border-color:#445167;color:#e3eaf4}
+html[data-theme=dark] :is(.p-app .p-secondary,.p-resource-dialog .p-secondary,.p-app .p-icon,.p-resource-dialog .p-icon,.p-admin-tasks button,.p-slot-grid button):hover:not(:disabled){background:#2e3b50;color:#fff}
+html[data-theme=dark] :is(.p-primary,body:has(.p-app-admin) .p-resource-dialog .p-primary){background:#c91e6c;color:#fff}html[data-theme=dark] .p-primary:hover:not(:disabled){background:#b41960}
+html[data-theme=dark] :is(.p-student-filters,.p-date-tile,.p-account>span,.p-stat>span,.p-login-symbol,.p-avatar){background:#232e3f;color:#ff91c5;border-color:var(--line)}
+html[data-theme=dark] :is(.p-students-table,.p-app .p-students-table){color:#d7dfeb}
+html[data-theme=dark] :is(.p-app .p-students-table th,.p-app .p-students-table td){border-color:#303b4d}
+html[data-theme=dark] :is(.p-app .p-students-table thead,.p-app .p-students-table thead tr>th){background:#202a39;color:#c8d4e5}
+html[data-theme=dark] .p-app .p-students-table tbody tr>:last-child,html[data-theme=dark] .p-app .p-archive-info-cell{background:var(--paper)}
+html[data-theme=dark] :is(.p-app .p-students-table tbody tr:nth-child(even),.p-app .p-students-table tbody tr:nth-child(even)>:last-child){background:#192230}
+html[data-theme=dark] :is(.p-app .p-students-table tbody tr:hover,.p-app .p-students-table tbody tr:hover>td,.p-app .p-students-table tbody tr:hover>th){background:#263349}
+html[data-theme=dark] :is(.p-app .p-filter-toggle.active,.p-app .p-exam-filter-options input:checked+span){background:#3b2942;color:#ffd6e9;border-color:#795270}
+html[data-theme=dark] :is(.p-exam-filter-options label,.p-exam-filter-options label+label){color:#c8d4e5;border-color:var(--line)}
+html[data-theme=dark] .p-app .p-exam-filter-options label:hover>span:not(.p-visually-hidden){background:#2a3547}
+html[data-theme=dark] :is(.p-student-action-menu button,.p-app .p-student-action-menu button){color:#e3eaf4}html[data-theme=dark] .p-student-action-menu button:hover{background:#322639}
+html[data-theme=dark] :is(.p-app .p-badge.approved,.p-app .p-badge.confirmed,.p-alert.success){background:#18392d;color:#a5e7be;border-color:#2d5e48}
+html[data-theme=dark] :is(.p-app .p-badge.pending,.p-alert.warning,.p-admin-tasks button>strong.needs-action){background:#40351e;color:#f7d88b;border-color:#6c5631}
+html[data-theme=dark] :is(.p-alert.error,.p-badge.cancelled,.p-badge.rejected){background:#42242b;color:#ffb4be;border-color:#77404c}
+html[data-theme=dark] .p-app .p-alert.error{color:#ffb4be;background:#42242b;border-color:#77404c}html[data-theme=dark] .p-app .p-alert.warning{color:#f7d88b;background:#40351e;border-color:#6c5631}html[data-theme=dark] .p-app .p-alert.success{color:#a5e7be;background:#18392d;border-color:#2d5e48}
+html[data-theme=dark] .p-app .p-admin-current{color:#a5e7be}
+html[data-theme=dark] .p-app .p-admin-tasks button>strong{background:#30415b;color:#edf3ff;border:1px solid #60728e;font-size:12px;font-weight:700;line-height:1.4;min-width:28px}
+html[data-theme=dark] .p-app .p-admin-tasks button>strong.needs-action{background:#4b3918;color:#ffe4a3;border-color:#a98545}
+html[data-theme=dark] :is(.modal-backdrop,.p-dialog-backdrop){background:#030710b8}html[data-theme=dark] dialog::backdrop{background:#030710b8}
+html[data-theme=dark] .p-app .p-topbar{background:var(--paper)}
+html[data-theme=dark] .p-app-admin .p-sidebar .p-brand{background:transparent}
+html[data-theme=dark] .p-app .p-table-sort,html[data-theme=dark] .p-app .p-students-table th[aria-sort] .p-table-sort{color:#d7dfeb}
+html[data-theme=dark] :is(.p-student-filter-results,.p-student-pagination,.p-student-page-buttons,.p-app .p-ledger small){color:var(--muted)}
+html[data-theme=dark] .p-exam-edit .p-exam-indicator:not([data-checked=true]){background:#273346;border-color:#91a0b4}
+html[data-theme=dark] body:has(.p-app-admin) .p-resource-dialog .p-form-help,html[data-theme=dark] .p-resource-dialog .p-form small{color:#b5c1d1}
+html[data-theme=dark] .p-app .p-slot-grid button.selected{background:#9e1954;color:#fff;border-color:#ef398f}
+html[data-theme=dark] :is(.p-vehicle-people-popover,.p-resource-edit,.p-hours-summary,.p-settlement,.p-instructor-info,.p-ledger){border-color:var(--line)}
+html[data-theme=dark] .p-app .p-ledger>span{color:#e7c19c}html[data-theme=dark] .p-app .p-ledger>span.positive{color:#a5e7be}
+html[data-theme=dark] .value-strip{background:#1b2230;color:#eef1f7}
+html[data-theme=dark] .p-login .p-form label{color:#bbc5d4}
+html[data-theme=dark] .contact-form :is(input,select,textarea):focus{border-color:#ff81bc;outline:1px solid #ff81bc;outline-offset:3px}
+html[data-theme=dark] footer>small{color:#aeb8c8}
+@media(max-width:1100px){.site-header .nav-shell{gap:12px}.site-header .nav-links{gap:14px}.site-header .logo>.karo-brand-logo{width:160px}.p-topbar .p-live{display:none}}
+@media(max-width:900px){.site-header .nav-links{top:100%;z-index:2}.site-header .header-cta{display:inline-flex}.site-header .menu-button{margin-left:auto;color:inherit}.site-header .nav-shell{min-height:82px}.p-topbar>.p-topbar-actions{gap:10px}}
+@media(max-width:620px){
+  .site-header .nav-shell{gap:8px}
+  .site-header .logo>.karo-brand-logo{width:112px}
+  .site-header .header-cta{gap:5px}
+  .preferences-controls .preference-control{padding:0 6px}
+  .preference-display{gap:3px}
+  .preferences-controls [data-preference="theme"] .preference-value,
+  .preferences-controls [data-preference="language"] .preference-icon{display:none}
+}
+@media(max-width:520px){.site-header .header-cta{display:none}}
+@media(max-width:620px){.p-topbar .p-topbar-school,.p-topbar .p-topbar-chevron{display:none}.p-topbar-utilities .p-icon{width:34px;height:34px}.p-topbar .p-topbar-context{font-size:13px}}
+@media(max-width:480px){.p-topbar{padding:10px 14px;gap:10px}.p-topbar-utilities{gap:6px}}

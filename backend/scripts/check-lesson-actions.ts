@@ -1,0 +1,130 @@
+import 'reflect-metadata';
+import 'dotenv/config';
+import assert from 'node:assert/strict';
+import { randomUUID } from 'node:crypto';
+import { DateTime } from 'luxon';
+import { Db } from '../src/db';
+import { Scheduling } from '../src/scheduling';
+
+const db = new Db();
+const rollback = new Error('Rollback temporary lesson fixtures');
+async function main() {
+  if (process.env.NODE_ENV !== 'development') throw new Error('Lesson checks require development mode.');
+  try {
+    await db.$transaction(async tx => {
+      // All checks and fixtures run in one transaction, always rolled back.
+      const service = new Scheduling(db);
+      service.transact = async fn => fn(tx);
+      const tag = randomUUID();
+      const teacher = await tx.user.create({ data: { email: `lesson-teacher-${tag}@example.test`, name: 'Temporary teacher', passwordHash: 'not-a-login', instructor: { create: {} } }, include: { instructor: true } });
+      const pupil = await tx.user.create({ data: { email: `lesson-student-${tag}@example.test`, name: 'Temporary pupil', passwordHash: 'not-a-login', student: { create: { courseType: 'SUPPLEMENTARY', bookingActive: true } } }, include: { student: true } });
+      const studentId = pupil.student!.id, instructorId = teacher.instructor!.id;
+      const vehicle = await tx.vehicle.create({ data: { name: 'Temporary vehicle', plate: `LESSON-${tag}`, assignments: { create: { instructorId } } } });
+      const location = await tx.location.create({ data: { name: 'Temporary location', address: 'Synthetic fixture' } });
+      await tx.hourEntry.create({ data: { studentId, delta: 30, reason: 'Temporary credit', actorId: teacher.id } });
+      const staff = { id: teacher.id, permissions: ['calendar.own', 'settlement.own'] };
+      const student = { id: pupil.id, permissions: [] };
+      const stranger = { id: randomUUID(), permissions: ['calendar.own', 'settlement.own'] };
+      const day = DateTime.now().setZone('Europe/Warsaw').plus({ days: 3 }).startOf('day');
+      const make = async (offset: number, status: 'PENDING' | 'CONFIRMED' = 'CONFIRMED') => {
+        const start = day.plus({ days: offset }).set({ hour: 10 }), end = start.plus({ hours: 4 });
+        await tx.availability.create({ data: { instructorId, start: start.set({ hour: 6 }).toJSDate(), end: start.set({ hour: 23 }).toJSDate(), status: 'APPROVED' } });
+        return tx.booking.create({ data: { studentId, instructorId, vehicleId: vehicle.id, locationId: location.id, start: start.toJSDate(), end: end.toJSDate(), hours: 4, status } });
+      };
+      const future = await make(0);
+      await assert.rejects(service.manage(stranger, future.id));
+      await assert.rejects(service.cancelByStaff(stranger, future.id, { expectedVersion: 0, reason: 'Unauthorized' }));
+      await assert.rejects(service.settle(staff, future.id, { expectedVersion: 0, attended: 4, chargedAbsence: 0, reason: 'Too early' }));
+      const input = { expectedVersion: 0, reason: 'Change start time', instructorId, vehicleId: vehicle.id, locationId: location.id, start: day.set({ hour: 12 }).toISO()!, end: day.set({ hour: 16 }).toISO()! };
+      const proposed = await service.editByStaff(staff, future.id, input);
+      assert.equal(proposed.proposal, true);
+      assert.equal((await tx.booking.findUniqueOrThrow({ where: { id: future.id } })).start.getTime(), future.start.getTime());
+      await assert.rejects(service.decideReschedule(stranger, future.id, proposed.id, true));
+      await service.decideReschedule(student, future.id, proposed.id, false);
+      assert.equal((await tx.booking.findUniqueOrThrow({ where: { id: future.id } })).version, 0);
+      const next = await service.editByStaff(staff, future.id, input);
+      // A proposal does not hold the new slot. Acceptance must detect new conflicts.
+      const block = await tx.vehicleBlock.create({ data: { vehicleId: vehicle.id, start: day.set({ hour: 14 }).toJSDate(), end: day.set({ hour: 16 }).toJSDate(), reason: 'Temporary block' } });
+      await assert.rejects(service.decideReschedule(student, future.id, next.id, true), /zajęty/);
+      await tx.vehicleBlock.delete({ where: { id: block.id } });
+      await service.decideReschedule(student, future.id, next.id, true);
+      assert.equal((await tx.booking.findUniqueOrThrow({ where: { id: future.id } })).version, 1);
+      await assert.rejects(service.decideReschedule(student, future.id, next.id, true));
+      await assert.rejects(service.cancelByStaff(staff, future.id, { expectedVersion: 0, reason: 'Stale window' }));
+      await service.cancelByStaff(staff, future.id, { expectedVersion: 1, reason: 'School cancellation' });
+      assert.equal((await tx.hourEntry.aggregate({ where: { studentId }, _sum: { delta: true } }))._sum.delta, 30);
+      const pending = await make(1, 'PENDING');
+      await service.editByStaff(staff, pending.id, { ...input, start: day.plus({ days: 1 }).set({ hour: 11 }).toISO()!, end: day.plus({ days: 1 }).set({ hour: 13 }).toISO()! });
+      const edited = await tx.booking.findUniqueOrThrow({ where: { id: pending.id } });
+      assert.equal(edited.status, 'PENDING'); assert.equal(edited.hours, 2); assert.equal(edited.version, 1);
+      await service.cancelByStaff(staff, pending.id, { expectedVersion: 1 });
+      const past = await make(-5);
+      await assert.rejects(service.settle(stranger, past.id, { expectedVersion: 0, attended: 2, chargedAbsence: 1, reason: 'Unauthorized' }));
+      const settled = await service.settle(staff, past.id, { expectedVersion: 0, attended: 2, chargedAbsence: 1, reason: 'Partial attendance' });
+      assert.equal(settled.charged, 3); assert.equal(settled.outcome, 'COMPLETED');
+      await assert.rejects(service.settle(staff, past.id, { expectedVersion: 0, attended: 4, chargedAbsence: 0, reason: 'Stale correction' }));
+      const absent = await service.settle(staff, past.id, { expectedVersion: 1, attended: 0, chargedAbsence: 0 });
+      assert.equal(absent.outcome, 'NOT_HELD'); assert.equal(absent.charged, 0);
+      assert.equal((await tx.hourEntry.aggregate({ where: { studentId }, _sum: { delta: true } }))._sum.delta, 30);
+      const charged = await service.settle(staff, past.id, { expectedVersion: 2, attended: 0, chargedAbsence: 2, reason: 'Partial charged absence' });
+      assert.equal(charged.outcome, 'NOT_HELD'); assert.equal(charged.charged, 2);
+      assert.equal(await tx.hourEntry.count({ where: { bookingId: past.id } }), 3);
+      assert.equal(await tx.audit.count({ where: { targetId: past.id, action: 'booking.settled' } }), 3);
+      const auto = await make(-6);
+      const pastPending = await make(-7, 'PENDING');
+      const futureConfirmed = await make(2);
+      const cutoff = auto.end;
+      assert.equal(await service.autoSettle(pastPending.id, cutoff), null);
+      assert.equal(await service.autoSettle(futureConfirmed.id, cutoff), null);
+      assert.equal(await service.autoSettle(auto.id, new Date(cutoff.getTime() - 1)), null);
+      const completed = await service.autoSettle(auto.id, cutoff);
+      assert.equal(completed?.status, 'SETTLED');
+      assert.equal(completed?.outcome, 'COMPLETED');
+      assert.equal(completed?.attended, 4);
+      assert.equal(completed?.charged, 4);
+      assert.equal(await service.autoSettle(auto.id, cutoff), null);
+      assert.equal(await tx.hourEntry.count({ where: { bookingId: auto.id, delta: -4 } }), 1);
+      const event = await tx.audit.findFirstOrThrow({ where: { targetId: auto.id, action: 'booking.settled' } });
+      assert.equal(event.actorId, 'system:auto-settlement');
+      await service.settle(staff, auto.id, { expectedVersion: completed!.version, attended: 0, chargedAbsence: 0, reason: 'Correct automatic result' });
+      assert.equal(await service.autoSettle(auto.id, cutoff), null);
+      assert.equal((await tx.hourEntry.aggregate({ where: { bookingId: auto.id }, _sum: { delta: true } }))._sum.delta, 0);
+      await service.cancelByStaff(staff, pastPending.id, { expectedVersion: 0, reason: 'Release test reservation' });
+      await service.cancelByStaff(staff, futureConfirmed.id, { expectedVersion: 0, reason: 'Release test reservation' });
+      const manualStart = day.plus({ days: 5 }).set({ hour: 10, minute: 30 });
+      const manualInput = {
+        studentId, instructorId, vehicleId: vehicle.id, locationId: location.id,
+        start: manualStart.toISO()!, end: manualStart.plus({ hours: 2 }).toISO()!,
+      };
+      await assert.rejects(service.bookByStaff(student, manualInput), /Brak uprawnienia/);
+      await assert.rejects(service.bookByStaff(stranger, manualInput));
+      await assert.rejects(service.bookByStaff(staff, { ...manualInput, manualOverride: true }), /Brak uprawnienia/);
+      await assert.rejects(service.bookByStaff(staff, { ...manualInput, vehicleId: randomUUID() }), /pojazd przypisany/);
+      const manualBooking = await service.bookByStaff(staff, manualInput);
+      assert.equal(manualBooking.status, 'CONFIRMED');
+      assert.equal(manualBooking.studentId, studentId);
+      assert.equal(manualBooking.hours, 2);
+      await assert.rejects(service.bookByStaff(staff, manualInput), /jedna jazda/);
+      assert.equal(await tx.audit.count({ where: { targetId: manualBooking.id, action: 'booking.staff-created' } }), 1);
+      assert.equal(await tx.hourEntry.count({ where: { bookingId: manualBooking.id } }), 0);
+      const blockedDay = manualStart.plus({ days: 1 });
+      await tx.instructorUnavailableDay.create({ data: { instructorId, day: blockedDay.toISODate()! } });
+      await assert.rejects(service.bookByStaff(staff, { ...manualInput, start: blockedDay.toISO()!, end: blockedDay.plus({ hours: 2 }).toISO()! }), /niedostępny w tym dniu/);
+      const exceptionStart = manualStart.plus({ days: 2 }).set({ hour: 21, minute: 0 });
+      const exception = { ...manualInput, start: exceptionStart.toISO()!, end: exceptionStart.plus({ hours: 3 }).toISO()!, manualOverride: true };
+      const administrator = { id: stranger.id, permissions: ['calendar.all', 'booking.override'] };
+      const vehicleBlock = await tx.vehicleBlock.create({ data: { vehicleId: vehicle.id, start: exceptionStart.toJSDate(), end: exceptionStart.plus({ hours: 1 }).toJSDate(), reason: 'Vehicle out of service' } });
+      await assert.rejects(service.staffBookingSchedule(stranger, studentId, instructorId, vehicle.id));
+      const schedule = await service.staffBookingSchedule(staff, studentId, instructorId, vehicle.id);
+      assert.equal(schedule.summary.reservable, 8);
+      assert(schedule.bookings.some(booking => booking.id === manualBooking.id));
+      assert(schedule.busy.some(slot => slot.start.getTime() === manualBooking.start.getTime()));
+      assert(schedule.unavailableDays.some(item => item.day === blockedDay.toISODate()));
+      assert(schedule.blocks.some(slot => slot.start.getTime() === vehicleBlock.start.getTime()));
+      await assert.rejects(service.bookByStaff(administrator, exception), /jest zajęty/);
+      throw rollback;
+    }, { timeout: 30000 });
+  } catch (error) { if (error !== rollback) throw error; }
+  console.log('Lesson checks passed: permissions, partial attendance, charged/free absence, compensating ledger history, stale versions, cancellation, pending edits, student reschedule decisions and acceptance conflict checks. All temporary data rolled back.');
+}
+main().catch(error => { console.error(error instanceof Error ? error.message : 'Lesson check failed'); process.exitCode = 1; }).finally(() => db.$disconnect());

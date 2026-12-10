@@ -1,0 +1,43 @@
+/* School identity: black, white and the pink from the four-ace logo. */
+:root{--brand:#d00063;--brand-hover:#b60056;--brand-soft:#fce8f1;--brand-highlight:#ff70b1;--brand-ink:#211b22}
+.karo-brand-logo{display:block;width:100%;height:auto;object-fit:contain}
+.logo{display:inline-flex;flex:none;letter-spacing:0;line-height:1}
+.logo>.karo-brand-logo{width:200px;height:auto}
+.nav-shell{height:100px;gap:32px}
+.site-header{background:rgba(255,255,255,.96)}
+.hero[id],.section[id]{scroll-margin-top:110px}
+.button-primary{color:#fff;box-shadow:0 8px 24px #d0006326}
+.button-primary:hover{background:var(--brand-hover)}
+.button-outline:hover{border-color:var(--brand);color:var(--brand);background:var(--brand-soft)}
+.eyebrow,.hero-note svg,.floating-card svg{color:var(--brand)}
+.hero h1 span,.section-heading em,.contact h2 em{color:#b50056}
+.hero-visual{background:linear-gradient(135deg,#fff1f7,#f2e5ec)}
+.hero-visual:after{background:#302730}
+.sun{background:#ffb6d8}
+.value-strip span{color:var(--brand-highlight)}
+footer .logo{width:240px;max-width:100%;padding:10px 12px;background:transparent}
+footer .logo>.karo-brand-logo{width:100%}
+.p-brand{display:block;padding:9px;background:transparent;letter-spacing:0;line-height:1}
+.p-brand>.karo-brand-logo{width:100%;height:auto;max-width:230px}
+.p-sidebar .p-brand{border:0}
+.p-login .p-brand{width:230px;max-width:calc(100% - 32px);padding:0}
+.p-primary,.p-sidebar nav button.active{background:var(--brand);color:#fff}
+.p-primary:hover:not(:disabled){background:var(--brand-hover)}
+.p-sidebar nav button:hover:not(.active){background:#3a2935}
+.p-account>span,.p-avatar{background:var(--brand-soft);color:#a90050}
+.p-kicker,.p-link{color:#ad0052}
+.p-stat>span,.p-login-symbol{background:var(--brand-soft);color:#b50056}
+.p-progress i,.p-exam-edit .p-exam-indicator[data-checked=true],.p-boolean-status[data-checked=true]{background:var(--brand);border-color:var(--brand)}
+.p-filter-toggle.active,.p-table-sort:focus-visible,.p-exam-edit:focus-visible{border-color:var(--brand);outline-color:var(--brand)}
+.p-app button:focus-visible,.p-login button:focus-visible{outline-color:var(--brand)}
+.p-resource-dialog button:focus-visible,.p-exam-filter-dropdown summary:focus-visible{outline:2px solid var(--brand);outline-offset:3px}
+.p-exam-filter-options input:checked+span{background:var(--brand-soft);box-shadow:inset 0 -2px var(--brand)}
+.p-exam-filter-options input:focus-visible+span{outline-color:var(--brand)}
+.p-student-action-menu button:hover,.p-student-action-menu button:focus-visible{background:var(--brand-soft);outline-color:var(--brand)}
+.p-form .p-checkbox input{accent-color:var(--brand)}
+.p-alert.success{background:#eff7f0;color:#32663c;border-color:#d0e5d4}
+.p-badge.approved,.p-badge.confirmed{background:var(--brand-soft);color:#9e004a}
+.p-students-table .p-badge.approved,.p-students-table .p-badge.confirmed{color:#9e004a}
+@media(max-width:1100px){.p-sidebar .p-brand{padding:7px}}
+@media(max-width:900px){.nav-links{top:100px}}
+@media(max-width:620px){.nav-shell{height:82px;gap:12px}.logo>.karo-brand-logo{width:145px}.nav-links{top:82px}.site-header .nav-shell .header-cta{padding:0 9px;font-size:10px}.menu-button{padding:4px}.hero{padding-top:36px}}

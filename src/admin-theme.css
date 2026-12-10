@@ -1,0 +1,86 @@
+/* A quieter workspace for daily school administration; tables stay compact. */
+.p-app-admin{background:#f4f6f8;color:#202b39}
+.p-app-admin .p-sidebar{background:#fff;color:#202b39;border-right:1px solid #e1e6ec;padding-top:24px}
+.p-app-admin .p-sidebar .p-brand{border:0;padding:3px;background:transparent}
+.p-app-admin .p-nav-caption{margin:30px 12px 15px;font-size:10px;letter-spacing:.1em;color:#596575}
+.p-app-admin .p-sidebar nav{gap:7px}
+.p-app-admin .p-sidebar nav button{padding:13px 12px;font-size:14px;font-weight:500;color:#506072;border-radius:9px}
+.p-app-admin .p-sidebar nav button.active{background:#eef1f5;color:#24364d;font-weight:600;box-shadow:inset 3px 0 #d00063}
+.p-app-admin .p-sidebar nav button:hover:not(.active){background:#f6f8fa;color:#202b39}
+.p-app-admin .p-sidebar-bottom{padding-top:28px}
+.p-app-admin .p-account{border-color:#e1e6ec;padding-top:18px}
+.p-app-admin .p-account strong{font-size:13px}.p-app-admin .p-account small{color:#596575;font-size:11px}
+.p-app-admin .p-sidebar-bottom>button{font-size:12px;color:#596575;padding:12px 8px}
+.p-app-admin .p-sidebar-bottom>button:hover{color:#24364d}
+.p-app-admin .p-topbar{border-color:#e1e6ec;min-height:72px}.p-app-admin .p-topbar>span{font-size:12px;color:#596575}
+.p-app-admin .p-topbar strong{color:#202b39;font-weight:600}.p-app-admin .p-live{font-size:11px;color:#596575}.p-app-admin .p-live i{background:#409666}
+.p-app-admin .p-heading h1{font-weight:700;letter-spacing:-.035em}.p-app-admin .p-heading p{font-size:14px;color:#596575;line-height:1.7}
+.p-app-admin .p-kicker{font-size:10px;letter-spacing:.1em;font-weight:600}
+.p-app-admin .p-card,.p-app-admin .p-stat{border-color:#e1e6ec;border-radius:14px;box-shadow:0 2px 8px #202b3904}
+.p-app-admin .p-section-title h2{font-size:17px;font-weight:700}.p-app-admin .p-section-title>span{font-size:12px;color:#596575}
+.p-app-admin .p-stat>small{font-size:13px;font-weight:500;color:#596575;margin-bottom:15px}
+.p-app-admin .p-stat>strong{font-size:32px;font-weight:700}.p-app-admin .p-stat>p{font-size:12px;line-height:1.5;color:#596575}
+.p-app-admin .p-road-card{background:#fff;border:1px solid #e1e6ec;border-radius:14px}.p-app-admin .p-road-card:after{display:none}
+.p-app-admin .p-road-card h2{font-size:21px;font-weight:700;margin:10px 0 18px}.p-app-admin .p-road-card p{font-size:13px;line-height:1.7;color:#596575}
+.p-app-admin .p-primary,.p-app-admin .p-secondary{font-size:12px;font-weight:600;border-radius:8px}
+.p-app-admin .p-secondary{border-color:#ced6e0;color:#405267}.p-app-admin .p-secondary:hover:not(:disabled){background:#f0f4f7;border-color:#acbacb}
+.p-app-admin .p-icon{border-color:#d8e0e9;color:#53657b;border-radius:7px}.p-app-admin .p-icon:hover:not(:disabled){background:#eef1f5;color:#24364d;border-color:#b5c2d2}
+.p-app-admin .p-empty h3{font-size:16px;font-weight:600;color:#405267}.p-app-admin .p-empty p{font-size:13px;color:#596575;line-height:1.6}
+.p-app-admin .p-form>label,.p-app-admin .p-reservation-fields label{font-size:12px;font-weight:500;color:#4e5d70}
+.p-app-admin .p-form input,.p-app-admin .p-form select{font-size:13px;color:#2a394c}
+.p-app-admin .p-student-filters{background:#f8fafc;border-color:#e1e6ec}.p-app-admin .p-student-filters label,.p-app-admin .p-student-filters select{font-weight:400}
+.p-app-admin .p-students-table{font-size:12px}.p-app-admin .p-students-table thead{background:#f4f7fa}.p-app-admin .p-students-table thead th{color:#526278;font-weight:600}
+.p-app-admin .p-students-table tbody th{font-weight:600;color:#26374c}.p-app-admin .p-students-table td,.p-app-admin .p-students-table th{border-color:#e9edf2}
+.p-app-admin .p-students-table tbody tr:hover{background:#eef3f8}.p-app-admin .p-students-table .p-badge{font-weight:500}
+.p-app-admin .p-students-table tr>:last-child{position:sticky;right:0;z-index:1;background:#fff;border-left:1px solid #e9edf2;box-shadow:-4px 0 8px #202b3904}
+.p-app-admin .p-students-table thead tr>:last-child{background:#f4f7fa;z-index:2}
+.p-app-admin .p-students-table tbody tr:hover>:last-child{background:#eef3f8}
+.p-app-admin .p-archive-students-table .p-archive-info-cell{position:sticky;right:52px;z-index:1;background:#fff}.p-app-admin .p-archive-students-table thead .p-archive-info-cell{background:#f4f7fa;z-index:2}
+.p-app-admin .p-badge.approved,.p-app-admin .p-badge.confirmed{background:#eaf6ee;color:#2f7047}
+.p-app-admin .p-badge.pending{background:#fff5df;color:#8b671f}.p-app-admin .p-table-muted{color:#64748a}
+.p-app-admin .p-alert{font-size:13px;border-radius:10px}.p-app-admin .p-alert.success{background:#eff7f1;color:#32663f}
+.p-app-admin .p-alert.warning{background:#fff7e8;color:#886325}.p-app-admin .p-alert.error{background:#fff0f0;color:#a03f45;border-color:#f1d0d2}
+.p-app-admin .p-bottom-note{font-size:10px;color:#6e7c8e}
+body:has(.p-app-admin) .p-resource-dialog{border-color:#e1e6ec;background:#fff;box-shadow:0 24px 90px #202b3933}
+body:has(.p-app-admin) .p-resource-dialog .p-form label{font-size:12px;font-weight:500;color:#4e5d70}
+body:has(.p-app-admin) .p-resource-dialog .p-form input,body:has(.p-app-admin) .p-resource-dialog .p-form select,body:has(.p-app-admin) .p-resource-dialog .p-form textarea{font-size:13px;border-color:#ced6e0;border-radius:7px;color:#2a394c}
+body:has(.p-app-admin) .p-resource-dialog .p-form-help{font-size:12px;line-height:1.7;color:#596575}
+body:has(.p-app-admin) .p-resource-dialog .p-instructor-section{border-color:#e1e6ec;padding:18px;border-radius:9px}
+body:has(.p-app-admin) .p-resource-dialog .p-instructor-section legend{font-weight:600;color:#405267;font-size:12px}
+body:has(.p-app-admin) .p-resource-dialog .p-form .p-checkbox input{border-radius:3px}
+@media(max-width:760px){.p-app-admin .p-sidebar{padding:12px 16px}.p-app-admin .p-sidebar nav button{padding:10px 12px;font-size:12px}.p-app-admin .p-sidebar-bottom{padding-top:8px}.p-app-admin .p-sidebar-bottom>button{font-size:11px;padding:5px}.p-app-admin .p-stat>strong{font-size:24px}.p-app-admin .p-stat>small{font-size:11px}.p-app-admin .p-stat>p{font-size:10px}.p-app-admin .p-section-title h2{font-size:16px}}
+
+.p-app-admin .p-primary,body:has(.p-app-admin) .p-resource-dialog .p-primary{background:#bf165b;color:#fff}
+.p-app-admin .p-primary:hover:not(:disabled),body:has(.p-app-admin) .p-resource-dialog .p-primary:hover:not(:disabled){background:#a7114e}
+.p-app-admin .p-stat>span,.p-app-admin .p-account>span{background:#eef2f6;color:#53677e}
+.p-app-admin .p-link{color:#405d7e;font-weight:500}
+.p-app-admin .p-kicker{color:#667386}
+.p-app-admin .p-students-table{color:#344459}
+.p-app-admin .p-students-table tbody tr:nth-child(even),.p-app-admin .p-students-table tbody tr:nth-child(even)>:last-child{background:#fafbfd}
+.p-app-admin .p-students-table tbody tr:hover,.p-app-admin .p-students-table tbody tr:hover>:last-child{background:#eef3f8}
+.p-app-admin .p-boolean-status[data-checked=true],.p-app-admin .p-exam-edit .p-exam-indicator[data-checked=true]{background:#32825a;border-color:#32825a}
+.p-app-admin .p-exam-edit:hover{background:#eaf6ee}
+.p-app-admin .p-filter-toggle.active{background:#eef2f6;border-color:#b5c2d2;color:#2a3f59}
+.p-app-admin .p-exam-filter-field>span,.p-app-admin .p-exam-filter-panel legend{color:#4e5d70;font-weight:400}
+.p-app-admin .p-exam-filter-dropdown summary{border-color:#ced6e0;color:#2a394c}
+.p-app-admin .p-exam-filter-dropdown[open] summary{border-color:#a8b6c7;box-shadow:0 0 0 3px #edf1f6}
+.p-app-admin .p-exam-filter-panel{background:#fff;border-color:#e1e6ec;box-shadow:0 10px 28px #202b391a}
+.p-app-admin .p-exam-filter-panel>p{color:#596575}
+.p-app-admin .p-exam-filter-options{border-color:#d8e0e9}.p-app-admin .p-exam-filter-options label{color:#4e5d70}.p-app-admin .p-exam-filter-options label+label{border-color:#d8e0e9}
+.p-app-admin .p-exam-filter-options input:checked+span{background:#eaf0f6;color:#2a3f59;box-shadow:inset 0 -2px #637d9c}
+.p-app-admin .p-exam-filter-options label:hover>span:not(.p-visually-hidden){background:#f1f5f9}
+.p-app-admin .p-form input,.p-app-admin .p-form select{border-color:#ced6e0}
+.p-app-admin .p-form input:focus,.p-app-admin .p-form select:focus{border-color:#a8b6c7;box-shadow:0 0 0 3px #edf1f6}
+.p-app-admin button:focus-visible{outline-color:#637d9c;outline-width:2px}
+.p-admin-tasks{display:grid;gap:8px}
+.p-admin-tasks button{display:flex;align-items:center;gap:10px;text-align:left;min-height:46px;width:100%;padding:11px 12px;border:1px solid #e1e6ec;border-radius:8px;background:#fff;color:#334459;font:inherit;font-size:12px;cursor:pointer}
+.p-admin-tasks button:hover{background:#f0f4f7;border-color:#c9d2dd}.p-admin-tasks button>span:first-child{flex:1}
+.p-admin-tasks button>strong{font-size:11px;min-width:24px;padding:3px 6px;border-radius:5px;text-align:center;background:#eef1f5;color:#405267}
+.p-admin-tasks button>strong.needs-action{background:#fff1d9;color:#805817}
+.p-app-admin .p-admin-current{display:flex;align-items:center;gap:7px;font-size:12px;color:#287449;margin:16px 0 0}
+body:has(.p-app-admin) .p-resource-dialog::backdrop{background:#1c273570;backdrop-filter:blur(4px)}
+body:has(.p-app-admin) .p-resource-dialog .p-form .p-checkbox input{accent-color:#32825a}
+body:has(.p-app-admin) .p-resource-dialog .p-kicker{color:#667386}
+body:has(.p-app-admin) .p-student-action-menu{border-color:#e1e6ec;background:#fff;box-shadow:0 10px 28px #202b391a}
+body:has(.p-app-admin) .p-student-action-menu button{font-size:13px;color:#405267}
+body:has(.p-app-admin) .p-student-action-menu button:hover,body:has(.p-app-admin) .p-student-action-menu button:focus-visible{background:#eef3f8;outline-color:#b5c2d2}

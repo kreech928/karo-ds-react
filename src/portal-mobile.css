@@ -1,0 +1,146 @@
+.p-mobile-account{display:none}
+.nav-links .mobile-login{display:none}
+@media(max-width:900px){
+  .nav-links.open .mobile-login{display:inline-flex}
+  .site-header .menu-button,.site-header .nav-links a{min-height:44px;min-width:44px}
+}
+.p-bookings-scroll{max-width:100%;overflow:auto;overscroll-behavior-x:contain}
+.p-bookings-scroll:focus-visible{outline:2px solid var(--brand);outline-offset:3px}
+.p-app .p-bookings-table{min-width:880px;width:100%;font-variant-numeric:tabular-nums}
+.p-app .p-bookings-table tbody th{min-width:100px;font-weight:500}
+.p-app .p-bookings-table .p-booking-detail-row>td{position:static;white-space:normal;text-align:left;padding:16px;width:auto;border-left:0;box-shadow:none;background:var(--paper)}
+.p-booking-detail-row .p-booking{border:0;padding:0}
+.p-booking-proposal-mark{display:inline-flex;vertical-align:middle;margin-left:8px;color:var(--muted)}
+.p-mobile-profile{display:grid;gap:8px;overflow-wrap:anywhere;margin:22px 0;font-size:14px}
+.p-mobile-profile span,.p-mobile-profile small{color:var(--muted)}
+.p-mobile-account-links{display:grid;gap:12px}
+@media(max-width:760px){
+  .p-app{height:100dvh;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr);overflow:hidden}
+  .p-app .p-sidebar{display:contents}
+  .p-app .p-sidebar>.p-brand,.p-app .p-sidebar>.p-nav-caption,.p-app .p-sidebar-bottom{display:none}
+  .p-app .p-sidebar nav{position:absolute;bottom:0;left:0;right:0;z-index:20;display:flex;gap:2px;overflow-x:auto;overscroll-behavior-x:contain;padding:6px max(6px,env(safe-area-inset-right)) calc(6px + env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-left));background:var(--paper);border-top:1px solid var(--line);box-shadow:0 -4px 20px #00000008}
+  .p-app .p-sidebar nav button{flex:1;min-width:54px;min-height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:7px 3px;font-size:10px;font-weight:500;text-align:center;white-space:nowrap;color:var(--muted);border-radius:9px}
+  .p-app .p-sidebar nav button.active{background:var(--brand-soft);color:var(--brand);font-weight:700}
+  .p-app .p-sidebar nav button svg{width:20px;height:20px;flex:none}
+  .p-app .p-sidebar nav button svg:last-child:not(:first-child){display:none}
+  .p-app .p-main{min-height:0;overflow:auto;padding-bottom:calc(82px + env(safe-area-inset-bottom));overscroll-behavior-y:contain;scroll-padding-top:120px}
+  .p-app .p-topbar{position:sticky;top:0;z-index:15;min-height:108px;gap:10px;padding:calc(8px + env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) 8px max(12px,env(safe-area-inset-left));background:var(--paper)}
+  .p-app .p-topbar .p-mobile-account{display:grid;flex:none;width:44px;height:44px}
+  .p-app .p-topbar-context{font-size:14px;gap:0}
+  .p-app .p-topbar-school,.p-app .p-topbar-chevron,.p-app .p-live{display:none}
+  .p-app .p-topbar>.p-topbar-actions{gap:8px}
+  .p-app .p-topbar-utilities{gap:4px}
+  .p-app .p-topbar-utilities .p-icon{width:40px;height:44px}
+  .p-app .p-content{padding:22px 12px;min-width:0}
+  .p-app .p-heading{gap:14px;margin-bottom:22px}
+  .p-app .p-heading h1{font-size:28px;overflow-wrap:anywhere}
+  .p-app .p-heading p{font-size:13px}
+  .p-app .p-card{padding:18px 14px;border-radius:12px;margin-bottom:16px}
+  .p-app .p-section-title{gap:12px;margin-bottom:16px}
+  .p-app .p-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:16px}
+  .p-app .p-stats:has(.p-stat-trigger){grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  .p-app .p-stats:has(.p-stat-trigger) .p-stat{grid-column:auto;padding:12px 6px;text-align:center}
+  .p-app .p-stat:has(.p-stat-trigger)>span,.p-app .p-stat:has(.p-stat-trigger)>p{display:none}
+  .p-app .p-stat:has(.p-stat-trigger)>small{display:grid;align-content:center;min-height:2.6em}
+  .p-phone-picker{display:grid;gap:14px;margin-top:16px}
+  .p-phone-picker .p-form{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:10px}
+  .p-phone-picker input,.p-phone-picker select{box-sizing:border-box;min-width:0;width:100%}
+  .p-week-strip{touch-action:pan-y pinch-zoom}
+  .p-week-bar{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:8px;text-align:center;font-size:13px}
+  .p-week-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px}
+  .p-week-days button{display:grid;place-content:center;gap:3px;min-height:48px;padding:2px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);font:inherit}
+  .p-week-strip{--free-bg:#e1f4e9;--free-ink:#14623e}
+  html[data-theme=dark] .p-week-strip{--free-bg:#193b2e;--free-ink:#a2e8bd}
+  .p-week-days button{position:relative;padding-bottom:8px}
+  .p-week-days button[data-available=true]{background:var(--free-bg);color:var(--free-ink)}
+  .p-week-key{display:flex;align-items:center;gap:6px;margin-top:8px;color:var(--muted)}
+  .p-week-key i,.p-week-days button[data-available=true]::after{content:'';width:5px;height:5px;border-radius:50%;background:var(--free-ink)}
+  .p-week-days button[data-available=true]::after{position:absolute;bottom:2px;left:calc(50% - 2.5px)}
+  .p-week-days button[aria-pressed=true]{outline:2px solid var(--brand);outline-offset:-2px}
+  .p-week-days button:disabled{opacity:.45}
+  .p-send-booking{width:100%;margin-top:12px;justify-content:center}
+  .p-phone-picker fieldset{margin:0;padding:0;min-width:0;border:0}
+  .p-phone-picker legend{margin-bottom:8px;font-weight:600}
+  .p-phone-times{display:grid;grid-template-columns:repeat(auto-fit,minmax(62px,1fr));gap:6px}
+  .p-phone-times button{min-height:44px;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:8px;font:inherit}
+  .p-phone-times button[aria-pressed=true]{background:var(--brand-soft);color:var(--brand);border:2px solid currentColor;font-weight:700}
+  .p-app .p-stat{padding:16px 14px}
+  .p-app .p-stat>small{font-size:12px;margin-bottom:10px}
+  .p-app .p-stat>strong{font-size:28px}
+  .p-app .p-stat>p{font-size:12px;line-height:1.5}
+  .p-app .p-stat:last-child{grid-column:1/-1}
+  .p-app .p-overview-grid{gap:16px;margin-bottom:16px}
+  .p-app .p-primary,.p-app .p-secondary,.p-app .p-link{min-height:44px;font-size:13px}
+  .p-app .p-icon{width:44px;height:44px;flex:none}
+  .p-app .p-booking-line{flex-wrap:wrap;gap:12px}
+  .p-app .p-booking-info>div{gap:9px;flex-direction:column}
+  .p-app .p-booking-info>div>span{font-size:12px;overflow-wrap:anywhere}
+  .p-app .p-booking-actions{width:100%;justify-content:flex-start;margin-top:8px}
+  .p-app .p-booking-actions>.b-staff-actions{width:100%;max-width:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .p-app .p-booking-actions button{min-height:44px;font-size:12px;padding:10px}
+  .p-app .p-booking-actions .p-primary,.p-app .p-booking-actions .p-secondary{flex:1}
+  .p-app .p-reservation-fields,.p-app .p-inline-form{grid-template-columns:minmax(0,1fr)}
+  .p-app .p-slot-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .p-app .p-slot-grid button{min-height:60px}
+  .p-app .p-reserve-footer .p-primary{width:100%}
+  .p-app .p-resource-row{flex-wrap:wrap;gap:12px}
+  .p-app .p-resource-row .p-resource-actions{margin-left:auto}
+  .p-app .p-instructor-name-line{gap:8px}
+  .p-app .p-instructor-name-line .p-instructor-contact{font-size:13px;overflow-wrap:anywhere}
+  .p-app .p-student-search{gap:8px}
+  .p-app .p-student-filters{padding:12px;gap:14px}
+  .p-app .p-student-filter-results,.p-app .p-student-pagination{flex-wrap:wrap;gap:12px}
+  .p-app .p-students-table-wrap{width:100%;max-width:100%;overflow:auto;overscroll-behavior-x:contain}
+  .p-app .p-students-table td,.p-app .p-students-table tbody th{height:48px}
+  .p-app .p-students-table .p-student-menu-trigger,.p-app .p-exam-edit{width:44px;height:44px;min-height:44px}
+  .p-app .p-alert{align-items:flex-start;padding:12px;font-size:13px;overflow-wrap:anywhere}
+  .p-app .a-settings{gap:12px}
+  .p-app .a-settings>label:first-child{min-width:0;width:100%}
+  .p-app .a-month-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .p-app .a-month-tabs button{min-width:0;min-height:44px;font-size:12px}
+  .p-app .a-list-month .p-icon,.p-app .a-row-actions .p-icon,.p-app .a-planner .a-table .p-icon{width:44px;height:44px;min-height:44px}
+  .p-app .a-planner .a-table-scroll{max-height:65dvh;touch-action:pan-x pan-y}
+  .p-app .a-selection-toolbar>div{gap:8px}
+  .p-app .a-list-options label,.p-app .a-day-presets label{min-height:44px}
+  .p-app .a-calendar-footer .a-submit-block{width:100%;align-items:stretch}
+  .p-app .a-submit-block .a-approval-note{max-width:none;text-align:left;font-size:12px}
+  .p-app .a-calendar-footer .p-primary{width:100%}
+  .p-app .p-bottom-note{padding:4px 16px 12px;font-size:10px}
+  body .p-resource-dialog{width:100%;max-width:100%;margin:auto 0 0;max-height:calc(100dvh - 16px);padding:22px 18px calc(22px + env(safe-area-inset-bottom));border-radius:18px 18px 0 0;box-sizing:border-box}
+  body .p-resource-dialog .p-dialog-heading>.p-icon{width:44px;height:44px;flex:none}
+  body .p-resource-dialog .p-resource-actions>button{min-height:48px;flex:1}
+  body .p-resource-dialog .p-instructor-fields,body .p-resource-dialog .b-edit-fields{grid-template-columns:minmax(0,1fr)}
+  body .p-student-action-menu button{min-height:44px;font-size:13px}
+  .p-app .p-form input:not([type=checkbox]):not([type=radio]),.p-app .p-form select,.p-app .p-form textarea,body .p-resource-dialog .p-form input:not([type=checkbox]):not([type=radio]),body .p-resource-dialog .p-form select,body .p-resource-dialog .p-form textarea{font-size:16px;min-height:48px}
+  .p-app .p-exam-filter-panel{max-width:calc(100vw - 76px)}
+}
+@media(max-width:360px){
+  .p-app .p-topbar-utilities{flex-direction:column}
+  .p-app .p-topbar>.p-topbar-actions{gap:4px}
+  .p-app .p-content{padding-left:10px;padding-right:10px}
+}
+
+@media(max-width:760px){body:has(.p-app) .p-resource-dialog .p-form :is(select,textarea){font-size:16px;min-height:48px}}
+
+.p-app .p-overview-tables{grid-template-columns:minmax(0,1fr)}
+
+.p-phone-nav{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom));z-index:24}
+.p-phone-trigger{position:relative;z-index:2;display:grid;place-items:center;width:54px;height:54px;border:0;border-radius:50%;background:var(--brand);color:white;box-shadow:0 3px 14px #0003}
+.p-phone-scrim{position:fixed;inset:0;background:#0004}
+.p-phone-nav nav{position:absolute;z-index:1;right:0;bottom:64px;width:min(272px,calc(100vw - 32px));max-height:calc(100dvh - 112px - env(safe-area-inset-bottom) - env(safe-area-inset-top));overflow:auto;overscroll-behavior:contain;padding:8px;border:1px solid var(--line);border-radius:16px;background:var(--paper);color:var(--ink);box-shadow:0 6px 24px #0002}
+.p-phone-nav nav button:not(.n-bell),.p-phone-nav summary{width:100%;min-height:44px;padding:10px 12px;border:0;border-radius:8px;font:inherit;text-align:start;color:inherit;background:transparent;cursor:pointer}
+.p-phone-nav nav button:not(.n-bell){display:flex;align-items:center;gap:10px}
+.p-phone-nav nav button[aria-current=page]{background:var(--brand-soft);font-weight:700}
+.p-phone-nav details[open]{border-top:1px solid var(--line)}
+.preferences-list label{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;padding:0 12px}
+.preferences-list select{min-width:0;max-width:65%;min-height:44px;border:0;background:var(--paper);color:var(--ink);font:inherit;text-align:end}
+.preferences-list label+label{border-top:1px solid var(--line)}
+.p-phone-students{list-style:none;padding:0;margin:0}
+.p-contact-filters{display:flex;flex-wrap:wrap;gap:6px;margin-block:8px}
+.p-phone-students li{display:flex;align-items:center;gap:4px;padding-block:5px;border-bottom:1px solid var(--line)}
+.p-student-contact{flex:1;min-width:0;display:grid;gap:4px;min-height:52px;padding:6px 2px;background:transparent;color:var(--ink);border:0;font:inherit;text-align:start;overflow-wrap:anywhere;cursor:pointer}
+.p-student-contact small{color:var(--muted);font-size:12px}
+.p-more-students{width:100%;margin-top:12px}
+@media(max-width:760px){body dialog.p-resource-dialog.p-student-profile{inset:0;margin:0;width:100%;height:100dvh;max-height:100dvh;border:0;border-radius:0;padding-top:calc(16px + env(safe-area-inset-top))}}
+.n-menu-row .n-count{position:static;margin-inline-start:auto}
+@media(max-width:760px){.p-app .p-main{scroll-padding-top:12px;padding-top:env(safe-area-inset-top)}}

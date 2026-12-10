@@ -1,0 +1,54 @@
+{
+  "name": "karo-api",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "npm run db:generate && ts-node src/main.ts",
+    "build": "npm run db:generate && tsc -p tsconfig.json",
+    "start": "node dist/main.js",
+    "test": "tsx --test test/*.test.ts",
+    "db:generate": "prisma generate",
+    "db:migrate": "prisma migrate deploy",
+    "admin:create": "tsx scripts/create-admin.ts",
+    "db:seed:students": "tsx scripts/seed-students.ts",
+    "db:seed:accounts": "tsx scripts/create-test-accounts.ts",
+    "db:seed:bookings": "tsx scripts/seed-test-bookings.ts",
+    "db:check:student-pagination": "tsx scripts/check-student-pagination.ts",
+    "db:check:auth": "tsx scripts/check-auth.ts",
+    "db:check:availability": "tsx scripts/check-availability-plans.ts",
+    "db:check:lessons": "tsx scripts/check-lesson-actions.ts",
+    "db:check:notifications": "tsx scripts/check-notifications.ts"
+  },
+  "dependencies": {
+    "@nestjs/common": "^11.1.0",
+    "@nestjs/core": "^11.1.0",
+    "@nestjs/platform-express": "^11.1.0",
+    "@nestjs/throttler": "^6.4.0",
+    "@prisma/client": "7.10.1",
+    "@prisma/adapter-pg": "7.10.1",
+    "class-transformer": "^0.5.1",
+    "class-validator": "^0.14.2",
+    "cookie-parser": "^1.4.7",
+    "dotenv": "^17.2.0",
+    "helmet": "^8.1.0",
+    "luxon": "^3.7.0",
+    "otpauth": "^9.4.0",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.2"
+  },
+  "devDependencies": {
+    "@types/cookie-parser": "^1.4.9",
+    "@types/express": "^5.0.0",
+    "@types/luxon": "^3.7.0",
+    "@types/node": "^24.0.0",
+    "prisma": "7.10.1",
+    "tsx": "^4.20.0",
+    "ts-node": "^10.9.2",
+    "typescript": "~5.9.3"
+  },
+  "allowScripts": {
+    "@prisma/engines@7.10.1": true,
+    "esbuild@0.28.2": true,
+    "prisma@7.10.1": true
+  }
+}

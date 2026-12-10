@@ -1,0 +1,331 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id           String    @id @default(uuid())
+  email        String    @unique
+  name         String
+  passwordHash String
+  active       Boolean   @default(true)
+  verifiedAt   DateTime?
+  totpSecret   String?
+  lastTotpStep BigInt?
+  createdAt    DateTime  @default(now())
+  roles        UserRole[]
+  sessions     Session[]
+  mfaChallenges MfaChallenge[]
+  student      Student?
+  instructor   Instructor?
+  notifications Notification[]
+}
+
+model Notification {
+  id String @id @default(uuid())
+  userId String
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  eventKey String
+  title String
+  message String
+  destination String @default("calendar")
+  actionRequired Boolean @default(false)
+  createdAt DateTime @default(now())
+  readAt DateTime?
+  resolvedAt DateTime?
+  @@unique([userId, eventKey])
+  @@index([userId, createdAt])
+  @@index([userId, readAt])
+}
+
+model Role {
+  id          String @id @default(uuid())
+  name        String @unique
+  permissions String[]
+  requiresMfa Boolean @default(false)
+  users       UserRole[]
+}
+
+model UserRole {
+  userId String
+  roleId String
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  role Role @relation(fields: [roleId], references: [id], onDelete: Cascade)
+  @@id([userId, roleId])
+}
+
+model Session {
+  id        String @id
+  userId    String
+  expiresAt DateTime
+  mfaVerified Boolean @default(false)
+  user      User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  @@index([expiresAt])
+}
+
+model MfaChallenge {
+  id String @id
+  userId String
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  credentialHash String
+  attempts Int @default(0)
+  expiresAt DateTime
+  @@index([expiresAt])
+}
+
+model Student {
+  id              String @id @default(uuid())
+  userId          String @unique
+  user            User @relation(fields: [userId], references: [id])
+  courseType      String
+  pkk             String?
+  phone           String?
+  correspondenceAddress String?
+  peselEncrypted  String?
+  birthDate       String? @db.VarChar(10)
+  bookingActive   Boolean @default(false)
+  preferredLocationId String?
+  preferredLocation Location? @relation(fields: [preferredLocationId], references: [id], onDelete: SetNull)
+  blockReason     String?
+  emergencyLimit  Int @default(1)
+  archivedAt DateTime?
+  archivedBy String?
+  archiveReason String?
+  archiveComment String?
+  refundAmountCents Int?
+  trainingStartedAt DateTime?
+  internalTheoryPassed Boolean @default(false)
+  internalPracticePassed Boolean @default(false)
+  stateTheoryPassed Boolean @default(false)
+  statePracticePassed Boolean @default(false)
+  ledger          HourEntry[]
+  bookings        Booking[]
+  @@index([archivedAt])
+  @@index([preferredLocationId])
+}
+
+model Instructor {
+  id              String @id @default(uuid())
+  givenNames      String?
+  familyNames     String?
+  birthDate       String? @db.VarChar(10)
+  phone           String?
+  instructorNumber String? @unique
+  licenseValidUntil String? @db.VarChar(10)
+  archivedAt DateTime?
+  userId          String @unique
+  user            User @relation(fields: [userId], references: [id])
+  autoAccept      Boolean @default(false)
+  autoApproveAvailability Boolean @default(false)
+  availabilityPlans AvailabilityPlan[]
+  unavailableDays InstructorUnavailableDay[]
+  vehicleId       String?
+  vehicle         Vehicle? @relation(fields: [vehicleId], references: [id])
+  vehicles        InstructorVehicle[]
+  availabilities  Availability[]
+  bookings        Booking[]
+  rescheduleProposals BookingReschedule[]
+}
+
+model InstructorUnavailableDay {
+  instructorId String
+  day String @db.VarChar(10)
+  instructor Instructor @relation(fields: [instructorId], references: [id], onDelete: Cascade)
+
+  @@id([instructorId, day])
+}
+
+model Vehicle {
+  id          String @id @default(uuid())
+  name        String
+  plate       String @unique
+  inspectionDue String? @db.VarChar(10)
+  insuranceDue String? @db.VarChar(10)
+  servicePlannedOn String? @db.VarChar(10)
+  active      Boolean @default(true)
+  instructors Instructor[]
+  assignments InstructorVehicle[]
+  bookings    Booking[]
+  blocks      VehicleBlock[]
+  faults      VehicleFault[]
+  rescheduleProposals BookingReschedule[]
+}
+
+model InstructorVehicle {
+  instructorId String
+  vehicleId String
+  instructor Instructor @relation(fields: [instructorId], references: [id], onDelete: Cascade)
+  vehicle Vehicle @relation(fields: [vehicleId], references: [id], onDelete: Cascade)
+  @@id([instructorId, vehicleId])
+  @@index([vehicleId])
+}
+
+model VehicleFault {
+  id        String @id @default(uuid())
+  vehicleId String
+  vehicle   Vehicle @relation(fields: [vehicleId], references: [id])
+  start     DateTime @db.Timestamptz(3)
+  end       DateTime? @db.Timestamptz(3)
+  comment   String
+  closedAt  DateTime? @db.Timestamptz(3)
+  createdAt DateTime @default(now())
+  @@index([vehicleId, start])
+}
+
+model VehicleBlock {
+  id        String @id @default(uuid())
+  vehicleId String
+  vehicle   Vehicle @relation(fields: [vehicleId], references: [id])
+  start     DateTime @db.Timestamptz(3)
+  end       DateTime @db.Timestamptz(3)
+  reason    String
+}
+
+model Location {
+  id       String @id @default(uuid())
+  name     String
+  address  String
+  active   Boolean @default(true)
+  bookings Booking[]
+  rescheduleProposals BookingReschedule[]
+  preferredBy Student[]
+}
+
+model Availability {
+  id           String @id @default(uuid())
+  instructorId String
+  instructor   Instructor @relation(fields: [instructorId], references: [id])
+  start        DateTime @db.Timestamptz(3)
+  end          DateTime @db.Timestamptz(3)
+  status       String @default("PENDING")
+  planId       String?
+  plan         AvailabilityPlan? @relation(fields: [planId], references: [id])
+  @@index([planId])
+}
+
+model AvailabilityPlan {
+  id String @id @default(uuid())
+  instructorId String
+  instructor Instructor @relation(fields: [instructorId], references: [id])
+  dates String[]
+  startTime String @db.VarChar(5)
+  endTime String @db.VarChar(5)
+  active Boolean @default(false)
+  removed Boolean @default(false)
+  version Int @default(0)
+  createdAt DateTime @default(now())
+  sourcePlanId String?
+  sourcePlan AvailabilityPlan? @relation("AvailabilityPlanSource", fields: [sourcePlanId], references: [id])
+  derivedPlans AvailabilityPlan[] @relation("AvailabilityPlanSource")
+  intervals Availability[]
+  requests AvailabilityChange[]
+  @@index([instructorId, createdAt])
+}
+
+model AvailabilityChange {
+  id String @id @default(uuid())
+  planId String
+  plan AvailabilityPlan @relation(fields: [planId], references: [id])
+  action String
+  status String @default("PENDING")
+  basedOnVersion Int
+  dates String[]
+  startTime String @db.VarChar(5)
+  endTime String @db.VarChar(5)
+  requestedBy String
+  createdAt DateTime @default(now())
+  decidedBy String?
+  decidedAt DateTime?
+  automatic Boolean @default(false)
+  sourceRequestId String?
+  sourceRequest AvailabilityChange? @relation("AvailabilityChangeSource", fields: [sourceRequestId], references: [id])
+  derivedRequests AvailabilityChange[] @relation("AvailabilityChangeSource")
+  @@index([planId, createdAt])
+}
+
+model Booking {
+  id           String @id @default(uuid())
+  studentId    String
+  student      Student @relation(fields: [studentId], references: [id])
+  instructorId String
+  instructor   Instructor @relation(fields: [instructorId], references: [id])
+  vehicleId    String
+  vehicle      Vehicle @relation(fields: [vehicleId], references: [id])
+  locationId   String
+  location     Location @relation(fields: [locationId], references: [id])
+  start        DateTime @db.Timestamptz(3)
+  end          DateTime @db.Timestamptz(3)
+  hours        Int
+  status       String @default("PENDING")
+  attended     Int @default(0)
+  charged      Int @default(0)
+  version      Int @default(0)
+  outcome      String?
+  reschedules  BookingReschedule[]
+  createdAt    DateTime @default(now())
+  @@index([studentId, status])
+  @@index([instructorId, start])
+}
+
+model BookingReschedule {
+  id String @id @default(uuid())
+  bookingId String
+  booking Booking @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+  instructorId String
+  instructor Instructor @relation(fields: [instructorId], references: [id])
+  vehicleId String
+  vehicle Vehicle @relation(fields: [vehicleId], references: [id])
+  locationId String
+  location Location @relation(fields: [locationId], references: [id])
+  start DateTime @db.Timestamptz(3)
+  end DateTime @db.Timestamptz(3)
+  hours Int
+  status String @default("PENDING")
+  basedOnVersion Int
+  manualOverride Boolean @default(false)
+  reason String
+  requestedBy String
+  createdAt DateTime @default(now())
+  expiresAt DateTime @db.Timestamptz(3)
+  decidedBy String?
+  decidedAt DateTime?
+  @@index([bookingId, createdAt])
+}
+
+model HourEntry {
+  id        String @id @default(uuid())
+  studentId String
+  student   Student @relation(fields: [studentId], references: [id])
+  delta     Int
+  reason    String
+  actorId   String
+  bookingId String?
+  createdAt DateTime @default(now())
+  @@index([studentId])
+}
+
+model Audit {
+  id        String @id @default(uuid())
+  actorId   String
+  action    String
+  targetId  String
+  data      Json
+  createdAt DateTime @default(now())
+  @@index([targetId, createdAt])
+}
+
+model SchoolContact {
+  id String @id @default("school")
+  companyName String?
+  phone String?
+  email String?
+  address String?
+  taxId String?
+  regon String?
+  website String?
+  contactHours String?
+  additionalInfo String?
+}

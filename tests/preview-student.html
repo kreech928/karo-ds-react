@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="pl"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width,initial-scale=1" /><title>KARO — podgląd panelu kursanta</title></head><body><div id="root"></div><script type="module">
+import React from 'react'
+import { createRoot } from 'react-dom/client'
+import Portal from '/src/Portal.jsx'
+import '/src/styles.css'
+import '/src/branding.css'
+import '/src/admin-theme.css'
+import '/src/preferences.css'
+import '/src/portal-mobile.css'
+import { initializePreferences } from '/src/preferences.js'
+import { dayKey, warsawDateTime } from '/src/slots.js'
+import { shiftDay } from '/src/StudentWeekCalendar.jsx'
+initializePreferences()
+// Isolated visual fixture; no real account, credentials, database or API writes.
+const instructor = { id: 'teacher', vehicleIds: ['car'], user: { name: 'Instruktor Testowy', active: true } }
+const data = {
+  user: { id: 'preview-student', name: 'Anna Testowa', email: 'student@example.test', roles: ['Kursant'], permissions: [], student: { id: 'student', bookingActive: true, courseType: 'FULL' } },
+  summary: { balance: 30, reserved: 0, attended: 0, reservable: 10 },
+  instructors: [instructor], locations: [{ id: 'location', name: 'Punkt testowy Karo', address: 'Adres testowy' }],
+  availability: Array.from({ length: 30 }, (_, index) => {
+    const day = shiftDay(dayKey(), index + 1)
+    return { id: day, instructorId: 'teacher', status: 'APPROVED', start: warsawDateTime(day, '08:00'), end: warsawDateTime(day, '18:00') }
+  }), bookings: [], busy: [], blocks: [], faultWindows: [], faults: [], vehicles: [{ id: 'car', name: 'Toyota Yaris', plate: 'KARO-TEST', active: true }], ledger: [],
+}
+window.fetch = async (url, options = {}) => {
+  const writing = options.method && options.method !== 'GET'
+  return { ok: !writing, status: writing ? 403 : 200, json: async () => writing ? { message: 'To podgląd — zapis jest wyłączony.' } : data }
+}
+createRoot(document.getElementById('root')).render(React.createElement(Portal, { onClose: () => location.href = '/', onLogout: () => location.href = '/' }))
+</script></body></html>

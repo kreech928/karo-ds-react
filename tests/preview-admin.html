@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="pl"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width,initial-scale=1" /><title>KARO — podgląd panelu administratora</title></head><body><div id="root"></div><script type="module">
+import React from 'react'
+import { createRoot } from 'react-dom/client'
+import Portal from '/src/Portal.jsx'
+import '/src/styles.css'
+import '/src/branding.css'
+import '/src/admin-theme.css'
+import '/src/preferences.css'
+import '/src/portal-mobile.css'
+import { initializePreferences } from '/src/preferences.js'
+initializePreferences()
+
+// Visual QA only. This entry is not included in the production build.
+// All API requests are isolated; no login or database mutation is performed.
+const user = { id: 'preview-admin', name: 'Administrator', email: 'preview@example.test', roles: ['Administrator'], permissions: ['users.manage', 'resources.manage', 'calendar.all', 'availability.approve', 'payments.confirm', 'course.complete', 'settlement.all'], student: null }
+const students = [
+  { id: 'preview-1', user: { name: 'Anna Testowa', email: 'anna@example.test', active: true }, phone: '000 000 001', courseType: 'FULL', bookingActive: true, internalTheoryPassed: true },
+  { id: 'preview-2', user: { name: 'Piotr Przykładowy', email: 'piotr@example.test', active: true }, phone: '000 000 002', courseType: 'FULL', bookingActive: false },
+  { id: 'preview-3', user: { name: 'Julia Testowa', email: 'julia@example.test', active: true }, phone: '000 000 003', courseType: 'SUPPLEMENTARY', bookingActive: true },
+]
+const previewTeacher = { id: 'preview-teacher', user: { name: 'Instruktor Testowy', active: true }, vehicleIds: [], autoAccept: false }
+const dateIn = offset => { const date = new Date(); date.setDate(date.getDate() + offset); return date.toISOString().slice(0, 10) }
+const previewPlans = [
+  { id: 'preview-plan', active: true, removed: false, version: 1, dates: [dateIn(1), dateIn(2), dateIn(3)], startTime: '08:00', endTime: '16:00', requests: [
+    { id: 'preview-change', action: 'UPDATE', status: 'PENDING', dates: [dateIn(1), dateIn(2), dateIn(3)], startTime: '09:00', endTime: '17:00', createdAt: new Date().toISOString() },
+    { id: 'preview-create', action: 'CREATE', status: 'APPROVED', dates: [dateIn(1), dateIn(2), dateIn(3)], startTime: '08:00', endTime: '16:00', createdAt: new Date().toISOString() },
+  ] },
+]
+const previewBookings = [
+  { id: 'preview-booking-1', start: dateIn(1) + 'T10:00:00+01:00', end: dateIn(1) + 'T12:00:00+01:00', status: 'CONFIRMED', student: { phone: '000 000 111', user: { name: 'Anna Testowa', email: 'anna@example.test' } } },
+  { id: 'preview-booking-2', start: dateIn(1) + 'T14:00:00+01:00', end: dateIn(1) + 'T16:00:00+01:00', status: 'PENDING', student: { phone: '000 000 222', user: { name: 'Piotr Przykładowy', email: 'piotr@example.test' } } },
+]
+window.fetch = async (url, options = {}) => {
+  const writing = options.method && options.method !== 'GET'
+  const payload = writing ? { message: 'To podgląd stylu. Zapis danych jest wyłączony.' } : url === '/api/portal' ? { user, bookings: [], availability: [], busy: [], blocks: [], faultWindows: [], faults: [], vehicles: [], locations: [], instructors: [], ledger: [], summary: { balance: 0, reserved: 0, attended: 0, reservable: 0 } } : String(url).startsWith('/api/students?') ? { items: students, total: 3, schoolTotal: 3, page: 1, pageSize: 25, pages: 1 } : url === '/api/school-contact' ? {} : []
+  if (!writing && url === '/api/portal') { payload.bookings = previewBookings.map(b => ({ ...b, hours: 2, attended: 0, charged: 0, version: 0, studentId: b.student.user.email, instructor: { userId: 'preview-teacher-user', user: previewTeacher.user }, vehicle: { name: 'Toyota Yaris' }, location: { name: 'Punkt testowy Karo' } })); payload.vehicles = [{ id: 'preview-car', name: 'Toyota Yaris', plate: 'TEST-01', assignments: [{ instructorId: 'preview-teacher', instructor: { user: previewTeacher.user } }] }]; payload.locations = [{ id: 'preview-place', name: 'Punkt testowy Karo', address: 'Adres testowy 1' }]; payload.instructors = [previewTeacher]; payload.availabilityRequests = [{ id: 'preview-change', action: 'UPDATE', plan: { instructorId: 'preview-teacher' } }] }
+  if (!writing && url === '/api/instructor-profiles') return { ok: true, json: async () => [{ ...previewTeacher, userId: 'preview-teacher-user', givenNames: 'Instruktor', familyNames: 'Testowy', phone: '000000123', user: { ...previewTeacher.user, email: 'teacher@example.test' } }] }
+  if (!writing && String(url).startsWith('/api/notifications?')) return { ok: true, json: async () => ({ items: [{ id: 'preview-notice', title: 'Dyspozycyjność czeka na zatwierdzenie', message: 'Instruktor Testowy · 01.12.2026 · 08:00–16:00', actionRequired: true, destination: 'calendar', createdAt: new Date().toISOString(), readAt: null }], unread: 1, pages: 1 }) }
+  const result = !writing && String(url).startsWith('/api/availability-plans/') ? { plans: previewPlans, autoApproveAvailability: false, bookings: previewBookings, canViewBookings: true } : payload
+  return { ok: !writing, status: writing ? 403 : 200, json: async () => result }
+}
+createRoot(document.getElementById('root')).render(React.createElement(React.Fragment, null, React.createElement(Portal, { onClose: () => location.href = '/', onLogout: () => location.href = '/' }), React.createElement('div', { style: { position: 'fixed', right: 16, bottom: 88, zIndex: 101, padding: '6px 10px', border: '1px solid #e7e2e8', borderRadius: 6, background: '#fff', color: '#77717c', fontSize: 10 } }, 'Podgląd stylu · fikcyjne dane')))
+</script></body></html>

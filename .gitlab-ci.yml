@@ -1,0 +1,50 @@
+stages: [verify, package]
+
+frontend:
+  image: node:24-bookworm-slim
+  stage: verify
+  script:
+    - npm ci
+    - npm run build
+    - npm run test:ui
+  artifacts:
+    paths: [dist/]
+    expire_in: 7 days
+
+backend:
+  image: node:24-bookworm-slim
+  stage: verify
+  services:
+    - name: postgres:17-alpine
+      alias: postgres
+  variables:
+    POSTGRES_DB: karo_test
+    POSTGRES_USER: karo
+    POSTGRES_PASSWORD: ci-only-password
+    DATABASE_URL: postgresql://karo:ci-only-password@postgres:5432/karo_test?schema=public
+    RUN_DB_TESTS: "1"
+  script:
+    - apt-get update && apt-get install -y --no-install-recommends openssl
+    - cd backend
+    - npm ci
+    - npm run db:generate
+    - npm run db:migrate
+    - npm run build
+    - npm test
+
+api-image:
+  image: docker:27-cli
+  stage: package
+  services: [docker:27-dind]
+  variables:
+    DOCKER_HOST: tcp://docker:2376
+    DOCKER_TLS_CERTDIR: /certs
+    DOCKER_TLS_VERIFY: "1"
+    DOCKER_CERT_PATH: /certs/client
+  rules:
+    - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
+      when: manual
+  script:
+    - echo "$CI_REGISTRY_PASSWORD" | docker login "$CI_REGISTRY" -u "$CI_REGISTRY_USER" --password-stdin
+    - docker build -t "$CI_REGISTRY_IMAGE/api:$CI_COMMIT_SHA" backend
+    - docker push "$CI_REGISTRY_IMAGE/api:$CI_COMMIT_SHA"

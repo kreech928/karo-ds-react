@@ -1,0 +1,23 @@
+.b-staff-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.b-staff-actions .p-secondary{display:inline-flex;align-items:center;gap:7px}.b-compact{flex-wrap:nowrap;gap:4px}.b-action-dialog{max-width:690px}.b-lesson-summary{display:grid;gap:6px;padding-bottom:16px;border-bottom:1px solid var(--line);font-size:13px}.b-lesson-summary span{color:var(--muted);font-size:12px}.b-edit-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.b-action-dialog .b-edit-fields label{display:flex;flex-direction:column;gap:8px;font-size:12px}.b-action-dialog textarea{width:100%;resize:vertical}.b-reschedule{margin:14px 0;padding:16px;border:1px solid var(--line);border-radius:8px;background:var(--cream);font-size:12px}.b-reschedule p{margin:8px 0;line-height:1.6}.b-reschedule-actions{display:flex;gap:8px;flex-wrap:wrap}
+@media(max-width:520px){.b-edit-fields{grid-template-columns:1fr}.b-staff-actions:not(.b-compact){gap:5px}.b-staff-actions:not(.b-compact) .p-secondary{font-size:11px;padding:8px}}
+
+.p-booking-actions>.b-staff-actions{max-width:390px;justify-content:flex-end}.p-app .a-planner .a-bookings-table th:first-child{width:22%}.p-app .a-planner .a-bookings-table th:nth-child(2){width:23%}.p-app .a-planner .a-bookings-table th:last-child{width:178px}.b-reschedule .b-staff-actions{margin-top:12px}
+@media(max-width:760px){.p-booking-actions>.b-staff-actions{justify-content:flex-start}}
+
+.p-resource-dialog .p-form .b-charge-checkbox{display:flex;flex-direction:row;align-items:flex-start;gap:10px;line-height:1.6;font-weight:400}.p-resource-dialog .p-form .b-charge-checkbox input[type=checkbox]{width:18px;height:18px;min-height:18px;flex:none;padding:0;margin:2px 0 0;accent-color:var(--brand)}
+@media(max-width:760px){.p-app .a-planner .a-bookings-table th:last-child{width:242px}}
+
+.p-booking-reason{margin-top:8px;padding:8px 12px;background:var(--cream);color:var(--ink);border:1px solid var(--line);border-radius:8px;font-size:12px;line-height:1.6}
+.p-booking-reason summary{cursor:pointer;font-weight:600}
+.p-booking-reason summary:focus-visible{outline:2px solid var(--brand);outline-offset:3px}
+.p-booking-reason p{margin:6px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.b-staff-actions.b-pending-calendar-actions{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,2fr);align-items:stretch;min-width:170px}
+.b-pending-calendar-actions button{min-width:0;border:0;border-radius:6px;padding:7px 3px;color:#fff;font-size:12px;font-weight:600;cursor:pointer;overflow-wrap:anywhere}
+.b-pending-calendar-actions button:disabled{opacity:.55;cursor:default}
+.b-pending-calendar-actions .b-confirm{background:#166534}
+.b-pending-calendar-actions .b-edit{background:#1d4ed8}
+.b-pending-calendar-actions .b-reject{background:#b91c1c}
+
+.b-phone-booking-summary{display:none}
+@media(min-width:761px){.p-resource-dialog.b-staff-booking-dialog{width:min(960px,calc(100vw - 32px));max-width:100%;box-sizing:border-box}}
+@media(max-width:760px){.b-phone-booking-summary{display:block;color:var(--ink);font-size:13px;line-height:1.6}}

@@ -1,0 +1,27 @@
+{
+  "name": "karo-driving-school",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build --ssr src/entry-server.jsx --outDir node_modules/.cache/karo-ssr && vite build && node scripts/prerender.mjs",
+    "preview": "vite preview",
+    "test": "npm --prefix backend test",
+    "test:ui": "vitest run tests/portal.test.jsx tests/preferences.test.jsx tests/availability.test.jsx tests/booking-actions.test.jsx tests/lesson-tables.test.jsx tests/student-week-calendar.test.jsx tests/notifications.test.jsx tests/resources.test.jsx tests/course-carousel.test.jsx",
+    "api:dev": "npm --prefix backend run dev",
+    "api:build": "npm --prefix backend run build"
+  },
+  "dependencies": {
+    "@vitejs/plugin-react": "latest",
+    "vite": "latest",
+    "typescript": "latest",
+    "react": "latest",
+    "react-dom": "latest",
+    "lucide-react": "latest"
+  },
+  "devDependencies": {
+    "vitest": "latest",
+    "jsdom": "latest"
+  }
+}
